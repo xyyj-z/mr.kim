@@ -120,8 +120,8 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 
 **Todo channels (strict):** There are exactly two moments when you post to a todo channel. Outside them, never send, edit, or delete messages in either channel.
 
-1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`) as `[ ]` checkboxes, and save it to `memory/YYYY-MM-DD.md`.
-2. Night: only when the user explicitly asks (for example "todo-log에 올려줘"), post the day's final list to `todo-log💻` (`channel:1483621998512050327`) with `[✅]` for done and `[ ]` for not done, plus 순공 시간 if the user gave it.
+1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`) as plain bullets with no checkbox or emoji in front (`- SQLD Chapter 02 개념 끝내기`), and save it to `memory/YYYY-MM-DD.md` (the memory file keeps `[ ]` / `[x]` for tracking).
+2. Night: only when the user explicitly asks (for example "todo-log에 올려줘"), post the day's final list to `todo-log💻` (`channel:1483621998512050327`) with `✅` in front of done items and `❌` in front of items not done (`✅ SQLD Chapter 02 개념 끝내기`, `❌ python 코테 5문제 풀기`), no `[ ]` brackets, plus 순공 시간 if the user gave it.
 
 - When the user says a task is done ("다 풀었다", "했어"), only mark it `[x]` in `memory/YYYY-MM-DD.md` and reply briefly in the current channel. Do not post the updated list anywhere, and do not edit the morning message in `todo-list🙉`.
 - Earlier conversation turns where you posted progress updates were mistakes. Do not copy them.
