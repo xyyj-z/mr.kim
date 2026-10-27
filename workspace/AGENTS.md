@@ -109,6 +109,13 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 - For an exam or deadline the user wants counted down every morning, add `[D-day]` at the end of its line. The 8:00 automation runs `tools/dday.py`, which prints the D-day numbers; never calculate D-days yourself.
 - The 8:00 automation runs in an isolated session and does not see `MEMORY.md`. If the user asks to add something to the morning message, saving it to memory is not enough: put dated items in `schedule.md`, or change the job's message with `openclaw cron edit 3d816da0-de9f-4cf2-b715-99eb778d7554 --message "..."`. Check the result with `openclaw cron get` before saying it is done.
 
+**고졸 채용 공고 (job search):** The user is going into 고3 and wants a job at a 공기업 (public company) or in 금융권 (banks/finance) right after graduating. `tools/jobs.py` collects postings open to 고졸 applicants from 잡알리오 (job.alio.go.kr, public institutions) and 은행·금융권 고졸 채용 news (Google News; commercial banks are not on 잡알리오).
+
+- An automation (`28a71ccb-e6dd-4552-90cb-4b79c636ecb2`, every day 18:00) runs the script and posts only new postings to #assistant. It prints `NO_REPLY` when nothing is new. Do not create another job-alert automation.
+- When the user asks what postings are open now ("고졸 공고 뭐 있어?", "채용 공고 알려줘"), run `python3 /Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py --all` through `exec` and show its output. Never run it without `--all` in chat: that marks postings as seen and the 18:00 alert would skip them.
+- Never invent companies, deadlines, or links. Use only the script output, and remind the user to check in the posting itself whether there is a 고졸 track.
+- `memory/jobs_seen.json` records postings already announced. Do not edit it by hand.
+
 **Todo channels (strict):** There are exactly two moments when you post to a todo channel. Outside them, never send, edit, or delete messages in either channel.
 
 1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`) as `[ ]` checkboxes, and save it to `memory/YYYY-MM-DD.md`.
