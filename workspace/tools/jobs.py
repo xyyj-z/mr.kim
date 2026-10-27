@@ -29,12 +29,13 @@ MAX_CHARS = 1900  # 디스코드 메시지 한도(2000자) 안으로
 ALIO_LIST = "https://job.alio.go.kr/recruit.do"
 ALIO_VIEW = "https://job.alio.go.kr/recruitview.do?idx="
 # 금융 공기업 표시용 (기관명에 들어가면 💰)
-FINANCE_ORG = re.compile(r"은행|금융|신용보증|기술보증|예금보험|자산관리|주택금융|무역보험|예탁결제|증권|보험|거래소|캠코|신보")
+FINANCE_ORG = re.compile(r"은행|금융|신용보증|기술보증|예금보험|자산관리|주택금융|무역보험|예탁결제|증권|투자공사|벤처투자|캠코|신보")
+NOT_FINANCE_ORG = re.compile(r"공공조직은행")  # 이름에 '은행'이 있지만 금융기관이 아님
 
 # 한 검색어에 조건을 몰아넣으면 결과가 거의 안 나와서 짧은 검색어 여러 개로 나눔
 NEWS_QUERIES = ["은행 고졸 채용", "은행 특성화고 채용", "금융 고졸 채용", "보험 고졸 채용",
                 "증권 고졸 채용", "신용보증 고졸 채용", "새마을금고 고졸 채용", "농협 고졸 채용",
-                "은행 직업계고 채용"]
+                "은행 직업계고 채용", "한국은행 고졸 채용", "금융감독원 고졸 채용"]  # 한국은행·금감원은 잡알리오에 없음
 NEWS_DAYS = 14
 NEWS_MUST_SCHOOL = re.compile(r"고졸|특성화고|마이스터고|직업계고|고교\s*졸업|고등학교")
 NEWS_MUST_HIRE = re.compile(r"채용|모집|공채|선발|원서")
@@ -80,7 +81,7 @@ def alio_jobs():
                 "kind": kind,
                 "due": due,
                 "url": ALIO_VIEW + m.group(1),
-                "finance": bool(FINANCE_ORG.search(org)),
+                "finance": bool(FINANCE_ORG.search(org)) and not NOT_FINANCE_ORG.search(org),
             })
         if len(rows) < 50:
             break

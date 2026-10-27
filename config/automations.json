@@ -1,24 +1,5 @@
 [
   {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
-    "agentId": "main",
-    "name": "heartbeat-main",
-    "enabled": true,
-    "schedule": {
-      "kind": "every",
-      "everyMs": 1800000,
-      "anchorMs": 1732090
-    },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
-    "payload": {
-      "kind": "heartbeat"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "ddaa9b56-8c34-454b-b93b-a4074f153229",
     "displayName": "건조기 알림",
     "name": "dryer-reminder",
@@ -45,6 +26,25 @@
     "scheduledToolPolicy": {
       "version": 1,
       "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": true,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
     },
     "effectiveAgentId": "main"
   },
