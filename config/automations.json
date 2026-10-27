@@ -167,5 +167,31 @@
       "mode": "trusted"
     },
     "effectiveAgentId": "main"
+  },
+  {
+    "id": "4e38233f-ba63-4958-b113-0f25aead67b2",
+    "displayName": "11/4 오전 9시 한능검 접수 알림",
+    "name": "hanneunggeom-reminder",
+    "enabled": true,
+    "deleteAfterRun": true,
+    "schedule": {
+      "kind": "at",
+      "at": "2026-11-04T00:00:00.000Z"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/bin/echo",
+        "<@1160584449222774914> 🎩 오늘 한능검 접수 날이에요! 잊지 말고 꼭 접수하세요. 📝"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "effectiveAgentId": "main"
   }
 ]
