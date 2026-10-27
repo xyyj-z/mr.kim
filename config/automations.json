@@ -1,0 +1,111 @@
+[
+  {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": true,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "20 22 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "71defb0a-accf-466d-b57e-a66673ce6f55",
+    "declarationKey": "memory-core:memory-dreaming-promotion",
+    "name": "Memory Dreaming Promotion",
+    "description": "[managed-by=memory-core.short-term-promotion] Promote weighted short-term recalls into MEMORY.md (limit=10, minScore=0.750, minRecallCount=3, minUniqueQueries=3, recencyHalfLifeDays=14, maxAgeDays=30).",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 3 * * *"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "__openclaw_memory_core_short_term_promotion_dream__",
+      "lightContext": true,
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "none"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "3d816da0-de9f-4cf2-b715-99eb778d7554",
+    "name": "아침 8시 할 일 체크",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 8 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "지금은 아침 8시야. 먼저 exec로 다음 두 개를 실행해: require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}) 와 require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/dday.py', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 USER.md를 읽어. 그다음 영재에게 디스코드 #assistant 채널로 좋은 아침 인사를 하고: (1) dday.py 결과의 D-day(예: SQLD 시험 D-18)를 맨 위에 꼭 보여줘. 날짜 계산은 직접 하지 말고 스크립트 숫자 그대로 써. (2) schedule.md에 오늘 날짜 일정이 있으면 강조해서 알려주고, 7일 안에 다가오는 일정도 짧게 알려줘. (3) 스크립트 결과로 오늘 시간표(모든 교시)를 보여줘. 급식은 넣지 마. (4) USER.md의 Morning Check-ins 항목(역사 수행평가, NCS 과목 등)을 챙기고, 메모리 파일에 저장된 남은 할 일을 짧게 정리해. (5) 오늘 무엇을 할 계획인지 물어봐. 시간표, 일정, D-day는 파일과 스크립트 결과만 쓰고 지어내지 마. 한국어로, 짧고 친근하게. 메시지는 반드시 맨 앞에 <@1160584449222774914> 를 붙여서 영재를 태그해.",
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  }
+]

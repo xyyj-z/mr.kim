@@ -1,0 +1,6 @@
+backup.log
+.DS_Store
+.env
+*.key
+.neis_key
+config/.automations.raw
