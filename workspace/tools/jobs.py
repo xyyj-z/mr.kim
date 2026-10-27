@@ -1,0 +1,196 @@
+#!/usr/bin/env python3
+"""고졸 채용 공고 알리미 — 공기업(잡알리오) + 금융권(뉴스).
+
+- 잡알리오(job.alio.go.kr): 공공기관 공고 중 학력 '고졸' 지원 가능 공고 (기간제 등 단순 비정규직은 제외)
+- 구글 뉴스: 은행·금융권 고졸/특성화고/마이스터고 채용 기사 (시중은행은 잡알리오에 안 올라옴)
+
+사용법:
+  python3 tools/jobs.py           새로 올라온 것만 출력하고 '본 공고'로 기록 (없으면 NO_REPLY)
+  python3 tools/jobs.py --all     지금 진행 중인 공고 전체 출력 (기록 안 함)
+  python3 tools/jobs.py --dry     새 공고 출력만 하고 기록은 안 함 (테스트용)
+"""
+import datetime
+import html
+import json
+import os
+import re
+import sys
+import urllib.parse
+import urllib.request
+import xml.etree.ElementTree as ET
+
+KST = datetime.timezone(datetime.timedelta(hours=9))
+WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SEEN_PATH = os.path.join(WORKSPACE, "memory", "jobs_seen.json")
+MENTION = "<@1160584449222774914>"
+UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
+MAX_CHARS = 1900  # 디스코드 메시지 한도(2000자) 안으로
+
+ALIO_LIST = "https://job.alio.go.kr/recruit.do"
+ALIO_VIEW = "https://job.alio.go.kr/recruitview.do?idx="
+# 금융 공기업 표시용 (기관명에 들어가면 💰)
+FINANCE_ORG = re.compile(r"은행|금융|신용보증|기술보증|예금보험|자산관리|주택금융|무역보험|예탁결제|증권|보험|거래소|캠코|신보")
+
+# 한 검색어에 조건을 몰아넣으면 결과가 거의 안 나와서 짧은 검색어 여러 개로 나눔
+NEWS_QUERIES = ["은행 고졸 채용", "은행 특성화고 채용", "금융 고졸 채용", "보험 고졸 채용",
+                "증권 고졸 채용", "신용보증 고졸 채용", "새마을금고 고졸 채용", "농협 고졸 채용",
+                "은행 직업계고 채용"]
+NEWS_DAYS = 14
+NEWS_MUST_SCHOOL = re.compile(r"고졸|특성화고|마이스터고|직업계고|고교\s*졸업|고등학교")
+NEWS_MUST_HIRE = re.compile(r"채용|모집|공채|선발|원서")
+NEWS_MUST_FIN = re.compile(r"은행|금융|증권|보험|신협|새마을금고|농협|수협|카드|캐피탈|신보|보증")
+NEWS_EXCLUDE = re.compile(r"합격|후기|승진|특진|박람회|으뜸기업|개교|졸업생|배출")
+
+
+def fetch(url):
+    req = urllib.request.Request(url, headers=UA)
+    with urllib.request.urlopen(req, timeout=20) as r:
+        return r.read().decode("utf-8", errors="replace")
+
+
+def clean(s):
+    return re.sub(r"\s+", " ", html.unescape(re.sub(r"<[^>]+>", " ", s))).strip()
+
+
+def alio_jobs():
+    """잡알리오 진행중 + 고졸(R7030, 중복조건) 공고."""
+    jobs = []
+    for page in range(1, 6):
+        q = urllib.parse.urlencode({"pageNo": page, "pageSet": 50, "ing": 2,
+                                    "education": "R7030", "eduType": "multi"})
+        s = fetch(f"{ALIO_LIST}?{q}")
+        start = s.find("<tbody>", s.find("채용제목"))
+        body = s[start:s.find("</tbody>", start)]
+        rows = re.findall(r"<tr>(.*?)</tr>", body, re.S)
+        if not rows:
+            break
+        for r in rows:
+            m = re.search(r"recruitview\.do\?idx=(\d+)", r)
+            tds = [clean(x) for x in re.findall(r"<td[^>]*>(.*?)</td>", r, re.S)]
+            if not m or len(tds) < 8:
+                continue
+            title, org, place, kind, reg, due = tds[2], tds[3], tds[4], tds[5], tds[6], tds[7]
+            if kind.strip() == "비정규직":  # 기간제·대체근로 등은 제외
+                continue
+            jobs.append({
+                "id": "alio:" + m.group(1),
+                "org": org,
+                "title": title,
+                "place": place,
+                "kind": kind,
+                "due": due,
+                "url": ALIO_VIEW + m.group(1),
+                "finance": bool(FINANCE_ORG.search(org)),
+            })
+        if len(rows) < 50:
+            break
+    return jobs
+
+
+def news_jobs():
+    """은행·금융권 고졸 채용 뉴스. 같은 소식(첫 단어 = 보통 기관명, 같은 달)은 하나만."""
+    items = {}
+    for query in NEWS_QUERIES:
+        q = urllib.parse.quote(f"{query} when:{NEWS_DAYS}d")
+        xml = fetch(f"https://news.google.com/rss/search?q={q}&hl=ko&gl=KR&ceid=KR:ko")
+        for it in ET.fromstring(xml).iter("item"):
+            title = it.findtext("title") or ""
+            if not (NEWS_MUST_SCHOOL.search(title) and NEWS_MUST_HIRE.search(title) and NEWS_MUST_FIN.search(title)):
+                continue
+            if NEWS_EXCLUDE.search(title):
+                continue
+            try:
+                d = datetime.datetime.strptime((it.findtext("pubDate") or "")[:25], "%a, %d %b %Y %H:%M:%S")
+            except ValueError:
+                continue
+            first = re.split(r"[\s,·…]", re.sub(r"^\[[^\]]*\]\s*", "", title), maxsplit=1)[0]
+            key = f"news:{first}:{d:%Y-%m}"
+            if key not in items:
+                items[key] = {"id": key, "title": title, "date": f"{d:%m.%d}", "url": it.findtext("link")}
+    return list(items.values())
+
+
+def load_seen():
+    try:
+        with open(SEEN_PATH) as f:
+            return set(json.load(f))
+    except (OSError, ValueError):
+        return set()
+
+
+def save_seen(seen):
+    os.makedirs(os.path.dirname(SEEN_PATH), exist_ok=True)
+    with open(SEEN_PATH, "w") as f:
+        json.dump(sorted(seen), f, ensure_ascii=False, indent=0)
+
+
+def kind_rank(kind):
+    """정규직 → 무기계약직 → 청년인턴 → 그 외 순서."""
+    for i, k in enumerate(["정규직", "무기계약직", "청년인턴"]):
+        if kind.startswith(k):
+            return i
+    return 3
+
+
+def render(alio, news, header):
+    lines = [header]
+    if alio:
+        alio = sorted(alio, key=lambda j: (not j["finance"], kind_rank(j["kind"])))
+        lines.append("\n**🏢 공기업 (잡알리오 · 고졸 지원 가능)**")
+        for j in alio:
+            star = "💰 " if j["finance"] else ""
+            lines.append(f"• {star}**{j['org']}** — {j['title']}\n"
+                         f"  {j['kind']} · {j['place']} · 마감 {j['due']}\n  <{j['url']}>")
+    if news:
+        lines.append("\n**🏦 금융권 소식 (뉴스)**")
+        for n in news:
+            lines.append(f"• {n['title']} ({n['date']})\n  <{n['url']}>")
+    lines.append("\n_💰 = 금융 공기업 · 지원 자격(고졸 전형인지)은 공고문에서 꼭 확인!_")
+
+    out, used = [], 0
+    for i, line in enumerate(lines):
+        if used + len(line) + 1 > MAX_CHARS:
+            rest = sum(1 for l in lines[i:] if l.startswith("•"))
+            out.append(f"…외 {rest}건 더 있어요. 전체 목록: <{ALIO_LIST}?ing=2&education=R7030&eduType=multi>")
+            break
+        out.append(line)
+        used += len(line) + 1
+    return "\n".join(out)
+
+
+def main():
+    mode = sys.argv[1] if len(sys.argv) > 1 else "--new"
+    errors = []
+    try:
+        alio = alio_jobs()
+    except Exception as e:  # 한 쪽이 실패해도 다른 쪽은 알려줌
+        alio, errors = [], errors + [f"잡알리오 조회 실패: {e}"]
+    try:
+        news = news_jobs()
+    except Exception as e:
+        news, errors = [], errors + [f"뉴스 조회 실패: {e}"]
+
+    if mode == "--all":
+        print(render(alio, news, f"📋 지금 진행 중인 고졸 채용 공고 ({len(alio)}건)"))
+        for e in errors:
+            print(f"⚠️ {e}")
+        return
+
+    seen = load_seen()
+    new_alio = [j for j in alio if j["id"] not in seen]
+    new_news = [n for n in news if n["id"] not in seen]
+    if not new_alio and not new_news:
+        print("\n".join(f"⚠️ {e}" for e in errors) if errors else "NO_REPLY")
+        return
+
+    today = datetime.datetime.now(KST).strftime("%m월 %d일")
+    print(render(new_alio, new_news,
+                 f"{MENTION} 🎩 {today} 새로 올라온 고졸 채용 공고가 있어요! (공기업 {len(new_alio)} · 금융 소식 {len(new_news)})"))
+    for e in errors:
+        print(f"⚠️ {e}")
+    if mode != "--dry":
+        save_seen(seen | {j["id"] for j in alio} | {n["id"] for n in news})
+
+
+if __name__ == "__main__":
+    main()

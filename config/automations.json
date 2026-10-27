@@ -19,21 +19,20 @@
     "effectiveAgentId": "main"
   },
   {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
+    "id": "ddaa9b56-8c34-454b-b93b-a4074f153229",
+    "displayName": "건조기 알림",
+    "name": "dryer-reminder",
     "enabled": true,
+    "deleteAfterRun": true,
     "schedule": {
-      "kind": "cron",
-      "expr": "20 22 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
+      "kind": "at",
+      "at": "2026-10-27T13:47:45.801Z"
     },
     "sessionTarget": "isolated",
     "wakeMode": "now",
     "payload": {
       "kind": "agentTurn",
-      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
+      "message": "<@1160584449222774914> 건조기 돌리러 갈 시간이에요! 🧺",
       "toolsAllow": [
         "*"
       ]
@@ -93,6 +92,67 @@
     "payload": {
       "kind": "agentTurn",
       "message": "지금은 아침 8시야. 먼저 exec로 다음 두 개를 실행해: require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}) 와 require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/dday.py', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 USER.md를 읽어. 그다음 영재에게 디스코드 #assistant 채널로 좋은 아침 인사를 하고: (1) dday.py 결과의 D-day(예: SQLD 시험 D-18)를 맨 위에 꼭 보여줘. 날짜 계산은 직접 하지 말고 스크립트 숫자 그대로 써. (2) schedule.md에 오늘 날짜 일정이 있으면 강조해서 알려주고, 7일 안에 다가오는 일정도 짧게 알려줘. (3) 스크립트 결과로 오늘 시간표(모든 교시)를 보여줘. 급식은 넣지 마. (4) USER.md의 Morning Check-ins 항목(역사 수행평가, NCS 과목 등)을 챙기고, 메모리 파일에 저장된 남은 할 일을 짧게 정리해. (5) 오늘 무엇을 할 계획인지 물어봐. 시간표, 일정, D-day는 파일과 스크립트 결과만 쓰고 지어내지 마. 한국어로, 짧고 친근하게. 메시지는 반드시 맨 앞에 <@1160584449222774914> 를 붙여서 영재를 태그해.",
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
+    "displayName": "저녁 6시 고졸 채용 공고 알림",
+    "name": "job-alert",
+    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 18 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "timeoutSeconds": 180
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "20 22 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
       "toolsAllow": [
         "*"
       ]
