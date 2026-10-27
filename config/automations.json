@@ -1,35 +1,5 @@
 [
   {
-    "id": "ddaa9b56-8c34-454b-b93b-a4074f153229",
-    "displayName": "건조기 알림",
-    "name": "dryer-reminder",
-    "enabled": true,
-    "deleteAfterRun": true,
-    "schedule": {
-      "kind": "at",
-      "at": "2026-10-27T13:47:45.801Z"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "agentTurn",
-      "message": "<@1160584449222774914> 건조기 돌리러 갈 시간이에요! 🧺",
-      "toolsAllow": [
-        "*"
-      ]
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "scheduledToolPolicy": {
-      "version": 1,
-      "mode": "trusted"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
     "declarationKey": "heartbeat:main",
     "displayName": "Heartbeat (main)",
