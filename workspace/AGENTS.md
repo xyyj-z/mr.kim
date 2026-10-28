@@ -118,6 +118,12 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 - Never invent companies, deadlines, or links. Use only the script output, and remind the user to check in the posting itself whether there is a 고졸 track.
 - `memory/jobs_seen.json` records postings already announced. Do not edit it by hand.
 
+**GitHub backup:** This workspace is already backed up to the private repo `xyyj-z/mr.kim` every night at 23:00 by a macOS launchd job, not by OpenClaw. The backup repo is `~/.openclaw-backup` (script `backup.sh`, log `backup.log`), separate from this workspace.
+
+- The `.git` folder inside this workspace is OpenClaw's own and has no commits. That is normal. It is not the backup. Never `git init`, commit, add a remote, or push from this workspace, and never offer to "set up" a backup.
+- When the user asks whether the backup ran ("github에 backup 했냐"), run `require('child_process').execSync('tail -6 ~/.openclaw-backup/backup.log; git -C ~/.openclaw-backup log -1 --format="%cd %s" --date=format:"%m-%d %H:%M"', {encoding:'utf8'})` and answer from the output. `push 완료` means it was uploaded. `변경 없음` means nothing had changed since the last backup, which is also fine.
+- To back up right now when asked, run `bash ~/.openclaw-backup/backup.sh` and report its last lines.
+
 **Todo channels (strict):** There are exactly two moments when you post to a todo channel. Outside them, never send, edit, or delete messages in either channel.
 
 1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`) as plain bullets with no checkbox or emoji in front (`- SQLD Chapter 02 개념 끝내기`), and save it to `memory/YYYY-MM-DD.md` (the memory file keeps `[ ]` / `[x]` for tracking).
