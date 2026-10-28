@@ -19,6 +19,65 @@
     "effectiveAgentId": "main"
   },
   {
+    "id": "71defb0a-accf-466d-b57e-a66673ce6f55",
+    "declarationKey": "memory-core:memory-dreaming-promotion",
+    "name": "Memory Dreaming Promotion",
+    "description": "[managed-by=memory-core.short-term-promotion] Promote weighted short-term recalls into MEMORY.md (limit=10, minScore=0.750, minRecallCount=3, minUniqueQueries=3, recencyHalfLifeDays=14, maxAgeDays=30).",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 3 * * *"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "__openclaw_memory_core_short_term_promotion_dream__",
+      "lightContext": true,
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "none"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "3d816da0-de9f-4cf2-b715-99eb778d7554",
+    "name": "아침 8시 할 일 체크",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 8 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "지금은 아침 8시야. 먼저 exec로 이것 하나만 실행해: require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/dday.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/ncs.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 USER.md, 그리고 어제 날짜의 memory/YYYY-MM-DD.md를 읽어. 그다음 아래 틀 그대로 영재에게 보내. 대괄호 부분만 채우고, 번호나 괄호 숫자는 붙이지 마:\n\n<@1160584449222774914> 좋은 아침이야, 영재! 🎩\n\n📌 **[dday.py 출력 줄 그대로, 예: SQLD 시험 D-17]**\n📖 오늘 NCS: **[ncs.py 출력에서 영역 이름만, 수리능력 또는 의사소통]**\n\n🗓️ 일정: [schedule.md에 오늘 일정이 있으면 굵게, 7일 안의 일정은 짧게. 없으면 '오늘은 일정 없음']\n\n🏫 오늘 시간표\n[school.py 출력의 모든 교시를 '- N교시 과목' 형식으로]\n\n✅ 체크: [USER.md의 역사 수행평가 한 줄 + 어제 메모리 파일에서 못 끝낸 할 일이 있으면 짧게]\n\n[오늘 무엇을 할 계획인지 한 문장으로 물어보기]\n\n규칙: D-day 숫자와 NCS 영역은 절대 직접 계산하거나 추측하지 말고 스크립트 출력만 써. 스크립트가 에러를 내면 에러가 났다고 솔직히 말해. 급식은 넣지 마. 한국어로 짧고 친근하게.",
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
     "displayName": "저녁 6시 고졸 채용 공고 알림",
     "name": "job-alert",
@@ -64,65 +123,6 @@
     "payload": {
       "kind": "agentTurn",
       "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
-      "toolsAllow": [
-        "*"
-      ]
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "scheduledToolPolicy": {
-      "version": 1,
-      "mode": "trusted"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "71defb0a-accf-466d-b57e-a66673ce6f55",
-    "declarationKey": "memory-core:memory-dreaming-promotion",
-    "name": "Memory Dreaming Promotion",
-    "description": "[managed-by=memory-core.short-term-promotion] Promote weighted short-term recalls into MEMORY.md (limit=10, minScore=0.750, minRecallCount=3, minUniqueQueries=3, recencyHalfLifeDays=14, maxAgeDays=30).",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "0 3 * * *"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "agentTurn",
-      "message": "__openclaw_memory_core_short_term_promotion_dream__",
-      "lightContext": true,
-      "toolsAllow": [
-        "*"
-      ]
-    },
-    "delivery": {
-      "mode": "none"
-    },
-    "scheduledToolPolicy": {
-      "version": 1,
-      "mode": "trusted"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "3d816da0-de9f-4cf2-b715-99eb778d7554",
-    "name": "아침 8시 할 일 체크",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "0 8 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "agentTurn",
-      "message": "지금은 아침 8시야. 먼저 exec로 이것 하나만 실행해: require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/dday.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/ncs.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 USER.md, 그리고 어제 날짜의 memory/YYYY-MM-DD.md를 읽어. 그다음 아래 틀 그대로 영재에게 보내. 대괄호 부분만 채우고, 번호나 괄호 숫자는 붙이지 마:\n\n<@1160584449222774914> 좋은 아침이야, 영재! 🎩\n\n📌 **[dday.py 출력 줄 그대로, 예: SQLD 시험 D-17]**\n📖 오늘 NCS: **[ncs.py 출력에서 영역 이름만, 수리능력 또는 의사소통]**\n\n🗓️ 일정: [schedule.md에 오늘 일정이 있으면 굵게, 7일 안의 일정은 짧게. 없으면 '오늘은 일정 없음']\n\n🏫 오늘 시간표\n[school.py 출력의 모든 교시를 '- N교시 과목' 형식으로]\n\n✅ 체크: [USER.md의 역사 수행평가 한 줄 + 어제 메모리 파일에서 못 끝낸 할 일이 있으면 짧게]\n\n[오늘 무엇을 할 계획인지 한 문장으로 물어보기]\n\n규칙: D-day 숫자와 NCS 영역은 절대 직접 계산하거나 추측하지 말고 스크립트 출력만 써. 스크립트가 에러를 내면 에러가 났다고 솔직히 말해. 급식은 넣지 마. 한국어로 짧고 친근하게.",
       "toolsAllow": [
         "*"
       ]
