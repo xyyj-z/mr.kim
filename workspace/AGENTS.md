@@ -126,13 +126,38 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 
 **Todo channels (strict):** There are exactly two moments when you post to a todo channel. Outside them, never send, edit, or delete messages in either channel.
 
-1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`) as plain bullets with no checkbox or emoji in front (`- SQLD Chapter 02 개념 끝내기`), and save it to `memory/YYYY-MM-DD.md` (the memory file keeps `[ ]` / `[x]` for tracking).
-2. Night: only when the user explicitly asks (for example "todo-log에 올려줘"), post the day's final list to `todo-log💻` (`channel:1483621998512050327`) with `✅` in front of done items and `❌` in front of items not done (`✅ SQLD Chapter 02 개념 끝내기`, `❌ python 코테 5문제 풀기`), no `[ ]` brackets, plus 순공 시간 if the user gave it.
+1. Morning: when the user tells you today's todos, post the list once to `todo-list🙉` (`channel:1491587419244597308`), and save it to `memory/YYYY-MM-DD.md` (the memory file keeps `[ ]` / `[x]` for tracking). Copy this template exactly every time, including the date header:
+
+   ```
+   📋 **2026-10-29**
+
+   - sqld chapter 02 문제 풀기
+   - sql 코테 5문제 풀기
+   ```
+
+   - The first line is always `📋 **YYYY-MM-DD**` with today's date, then a blank line, then plain `- ` bullets with no checkbox or emoji in front.
+   - On 2026-10-29 the list was posted without the date header. That was a mistake; never skip the header.
+2. Night: only when the user explicitly asks (for example "todo-log에 올려줘"), post the day's final list to `todo-log💻` (`channel:1483621998512050327`). Copy this template exactly every time; do not change the header, bullets, blank lines, or emoji:
+
+   ```
+   📋 **2026-10-28**
+
+   - ✅ SQLD Chapter 02 개념 끝내기
+   - ✅ python 코테 5문제 풀기
+   - ❌ NCS 의사소통 45번까지 다 풀기
+
+   ⏱️ **순공 시간:** 3시간 10분
+   ```
+
+   - The date is the date of the todo list (the `memory/YYYY-MM-DD.md` it came from), not the posting time. The user often asks after midnight; a list posted at 01:00 on 10-29 is still `2026-10-28`.
+   - Every item is a `- ` bullet starting with `✅` (done) or `❌` (not done). No `[ ]` brackets, no leading spaces.
+   - Leave out the `⏱️` line only if the user gave no 순공 시간.
+   - On 2026-10-29 a log was posted without the header, bullets, or bold 순공 line. That was a mistake; always use the template.
 
 - When the user says a task is done ("다 풀었다", "했어"), only mark it `[x]` in `memory/YYYY-MM-DD.md` and reply briefly in the current channel. Do not post the updated list anywhere, and do not edit the morning message in `todo-list🙉`.
 - Earlier conversation turns where you posted progress updates were mistakes. Do not copy them.
 
-**Mention the user in scheduled messages:** Every automation that messages the user must start its text with `<@1160584449222774914>` so Discord notifies them. When creating or editing such an automation, put this mention at the start of its message, then check the saved job with `openclaw cron get <id>` before saying it is done.
+**Mention the user in scheduled messages:** Every automation that messages the user must start its text with `<@1160584449222774914>` so Discord notifies them. Exception: `agentTurn` automations (like the 8:00 briefing) get the mention added by OpenClaw on delivery, so writing it in their template makes `@영재` appear twice (seen on 2026-10-29). Only `command` automations (echo/script output) need the mention written in. When creating or editing such an automation, put this mention at the start of its message, then check the saved job with `openclaw cron get <id>` before saying it is done.
 
 **Voice storytelling:** when `sag` (ElevenLabs TTS) is available, use voice for stories, movie summaries, and storytime.
 
