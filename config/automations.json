@@ -1,36 +1,5 @@
 [
   {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "20 22 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "agentTurn",
-      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
-      "toolsAllow": [
-        "*"
-      ]
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "scheduledToolPolicy": {
-      "version": 1,
-      "mode": "trusted"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
     "declarationKey": "heartbeat:main",
     "displayName": "Heartbeat (main)",
@@ -47,7 +16,6 @@
     "payload": {
       "kind": "heartbeat"
     },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
@@ -107,6 +75,8 @@
       "version": 1,
       "mode": "trusted"
     },
+    "lastRunError": "cron: job execution timed out (last phase: model-call-started)",
+    "lastDeliveryError": "cron: job execution timed out (last phase: model-call-started)",
     "effectiveAgentId": "main"
   },
   {
@@ -136,6 +106,38 @@
       "mode": "announce",
       "channel": "discord",
       "to": "channel:1563761465314254948"
+    },
+    "deliverySuppressionReason": "silent",
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "20 22 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "agentTurn",
+      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
+      "toolsAllow": [
+        "*"
+      ]
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "scheduledToolPolicy": {
+      "version": 1,
+      "mode": "trusted"
     },
     "effectiveAgentId": "main"
   },
