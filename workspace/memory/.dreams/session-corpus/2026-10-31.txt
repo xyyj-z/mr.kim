@@ -1,2 +1,25 @@
 [main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1001] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
 [main/sessions/main/96fbe0d7-86e2-4438-99e4-65b8c0dddb7e#L9] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/68587511-348b-4b27-b67f-55b645bbdac5#L10] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1019] Assistant: 🎩 **2026년 10월 31일 (토요일) 오늘 일일 리포트** - 📌 **SQLD 시험 (2026-11-14): D-14** (시험이 정확히 2주 남았습니다!) - 🗓️ **주요 다가오는 일정:** - 11월 04일 (수) 09:00 한능검 접수 - 11월 09일 (월) 점심 진로 상담 - 11월 14일 (토) SQLD 시험 오늘은 주말 토요일이라 별도의 스케줄이나 등록된 투두는 없습니다. 모처럼 주말인 만큼 푹 쉬시거나, 다가오는 SQLD 시험 대비를 가볍게 점검해 보
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1020] User: 오늘 할 일 말해줄게
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1022] Assistant: 네, 말씀해 주세요! 오늘 할 일을 알려주시면 메모해 두고 todo-list에 바로 정리해 드리겠습니다. 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1023] User: 오늘 ncs 뭐 푸는 날이냐
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1034] Assistant: 오늘(10/31 토요일, B주) NCS는 **수리능력** 푸는 날입니다! 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1035] User: 오늘 코테 뭐 풀어야 해?
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1056] Assistant: 오늘(토요일)은 **SQL 코테 5문제** 푸는 날입니다! 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1057] User: * SQLD 데이터 모델과 SQL 오답풀이 * SQL 기본 공부하기 * SQL 코테 5문제 풀기 * NCS 수리영역 15번까지 풀기
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1064] Assistant: 오늘의 할 일을 `memory/2026-10-31.md`에 저장하고 `todo-list🙉` 채널에 깔끔하게 올려두었습니다. 오늘 하루도 화이팅입니다 마술사님! 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1065] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1066] User: sql 오답풀이 다 했어
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1082] User: sql 오답풀이 다 했어
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1084] Assistant: 고생하셨습니다! SQLD 데이터 모델과 SQL 오답풀이 완료 체크 해두었습니다. 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1085] User: order by까지 다 했어
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1091] Assistant: ORDER BY까지 완벽하게 완료하셨군요! SQL 기본 공부 완료 체크 해두었습니다. 남은 코테랑 NCS도 힘내세요! 🎩✨
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1092] User: 남은 할 일 알려줘봐
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1098] Assistant: 오늘 남은 할 일은 다음과 같습니다! - [ ] SQL 코테 5문제 풀기 - [ ] NCS 수리영역 15번까지 풀기 벌써 SQL 공부와 오답풀이까지 훌륭하게 끝내셨으니, 남은 코테랑 NCS도 조금만 힘내서 마무리해봐요! 🎩✨
+[main/sessions/main/96e07506-77dc-4582-8178-eb294aba2246#L96] Assistant: <@1160584449222774914> 📋 **2026-10-31** - SQLD 데이터 모델과 SQL 오답풀이 - SQL 기본 공부하기 - SQL 코테 5문제 풀기 - NCS 수리영역 15번까지 풀기
+[main/sessions/main/96e07506-77dc-4582-8178-eb294aba2246#L97] User: 오늘 todo-list에서 SQL 기본 공부하기 이 부분을 ORDER BY 까지 공부하기 로 바꿔줘
+[main/sessions/main/96e07506-77dc-4582-8178-eb294aba2246#L104] Assistant: 오늘 메모리의 할 일 항목을 'ORDER BY 까지 공부하기'로 수정해 두었습니다! 🎩
+[main/sessions/main/96e07506-77dc-4582-8178-eb294aba2246#L105] User: 니가 보낸 걸 수정하라고 메시지 수정하라고
+[main/sessions/main/c796c8ee-be23-496d-a44f-d19855f02816#L468] Assistant: 영재 님, 오늘 아침 8시에 실행되기로 했던 **'아침 8시 할 일 체크'** 자동화 작업에서 타임아웃(시간 초과)이 두 번 발생했어요. 혹시 세팅이나 점검이 필요하시면 편하게 말씀해 주세요! 🎩

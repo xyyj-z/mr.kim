@@ -117,15 +117,18 @@
     "enabled": true,
     "schedule": {
       "kind": "cron",
-      "expr": "20 22 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
+      "expr": "20 22 * * 1-4",
+      "tz": "Asia/Seoul"
     },
     "sessionTarget": "isolated",
     "wakeMode": "now",
     "payload": {
-      "kind": "agentTurn",
-      "message": "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩",
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
       "toolsAllow": [
         "*"
       ]
@@ -134,10 +137,6 @@
       "mode": "announce",
       "channel": "discord",
       "to": "channel:1563761465314254948"
-    },
-    "scheduledToolPolicy": {
-      "version": 1,
-      "mode": "trusted"
     },
     "effectiveAgentId": "main"
   },

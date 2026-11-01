@@ -157,6 +157,8 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 - When the user says a task is done ("다 풀었다", "했어"), only mark it `[x]` in `memory/YYYY-MM-DD.md` and reply briefly in the current channel. Do not post the updated list anywhere, and do not edit the morning message in `todo-list🙉`.
 - Earlier conversation turns where you posted progress updates were mistakes. Do not copy them.
 
+**자습실 알림 (study-room-reminder):** The user stays in the dorm only Mon–Thu nights. Automation `cb63d0d9-fccd-447e-8b69-54827694af5d` runs `tools/dorm_reminder.py` at 22:20 Mon–Thu; the script prints `NO_REPLY` on days NEIS marks as 공휴일/휴업일. Do not create another study-room reminder or change its days without the user asking.
+
 **Mention the user in scheduled messages:** Every automation that messages the user must start its text with `<@1160584449222774914>` so Discord notifies them. This applies to `agentTurn` automations too: OpenClaw does not add the mention to scheduled deliveries. On 2026-10-30 the briefing was sent with no mention after it was removed from the template. Write it exactly once at the start. When creating or editing such an automation, put this mention at the start of its message, then check the saved job with `openclaw cron get <id>` before saying it is done.
 
 **Voice storytelling:** when `sag` (ElevenLabs TTS) is available, use voice for stories, movie summaries, and storytime.

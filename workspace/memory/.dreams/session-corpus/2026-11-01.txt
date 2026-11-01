@@ -1,0 +1,3 @@
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1099] User: 오늘 순공 2시간 50분이고 이걸로 todo-log 올려줘
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1106] Assistant: 10월 31일자 todo-log를 `todo-log💻` 채널에 깔끔하게 올려두었습니다! 순공 시간 2시간 50분 수고 많으셨습니다. 푹 주무시고 내일 또 뵙겠습니다 마술사님! 🎩✨
+[main/sessions/main/b43bcb65-39bf-4cd0-bba5-56c14a496513#L9] Assistant: <@1160584449222774914> 📋 **2026-10-31** - ✅ SQLD 데이터 모델과 SQL 오답풀이 - ✅ SQL 기본 공부하기 - ❌ SQL 코테 5문제 풀기 - ❌ NCS 수리영역 15번까지 풀기 ⏱️ **순공 시간:** 2시간 50분
