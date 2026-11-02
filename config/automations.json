@@ -75,8 +75,8 @@
       "version": 1,
       "mode": "trusted"
     },
-    "lastRunError": "cron: job execution timed out (last phase: model-call-started)",
-    "lastDeliveryError": "cron: job execution timed out (last phase: model-call-started)",
+    "lastRunError": "The model did not produce a response before the model idle timeout. Please try again, or increase `models.providers.<id>.timeoutSeconds` for slow local or self-hosted providers. If `agents.defaults.timeoutSeconds` or a run-specific timeout is lower, raise that ceiling too; provider timeouts cannot extend the whole agent run.",
+    "lastDeliveryError": "The model did not produce a response before the model idle timeout. Please try again, or increase `models.providers.<id>.timeoutSeconds` for slow local or self-hosted providers. If `agents.defaults.timeoutSeconds` or a run-specific timeout is lower, raise that ceiling too; provider timeouts cannot extend the whole agent run.",
     "effectiveAgentId": "main"
   },
   {
@@ -107,7 +107,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
