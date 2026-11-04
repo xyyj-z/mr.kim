@@ -1,14 +1,16 @@
 #!/usr/bin/env python3
-"""고용24 취업뉴스에서 새로 올라온 기사 4개를 링크로 보낸다 (영재 요청, 2026-11-05).
+"""고용24 취업뉴스에 새로 올라온 기사를 전부 링크로 보낸다 (영재 요청, 2026-11-05).
 
-매일 08:00 자동 작업이 실행한다. 이미 보낸 기사는 memory/news_seen.json에 기록해서
-다음 날 다시 보내지 않는다. 새 기사가 없으면 NO_REPLY를 출력한다.
+매일 08:00 자동 작업이 실행한다. 최근 3일 안에 올라온 기사 중 아직 안 보낸 것을
+전부 보낸다 (월요일엔 주말 기사까지). 보낸 기사는 memory/news_seen.json에 기록해서
+다시 보내지 않는다. 새 기사가 없으면 NO_REPLY를 출력한다.
 
 사용법:
-  python3 tools/news.py          새 기사 4개 출력 + 보낸 것으로 기록 (자동 작업용)
-  python3 tools/news.py --all    최신 기사 4개 출력, 기록 안 함 (채팅에서 물어볼 때)
-  python3 tools/news.py --dry    새 기사 4개 출력, 기록 안 함 (테스트용)
+  python3 tools/news.py          새 기사 전부 출력 + 보낸 것으로 기록 (자동 작업용)
+  python3 tools/news.py --all    가장 최근 날짜 기사 전부 출력, 기록 안 함 (채팅에서 물어볼 때)
+  python3 tools/news.py --dry    새 기사 전부 출력, 기록 안 함 (테스트용)
 """
+import datetime
 import html
 import json
 import os
@@ -17,9 +19,10 @@ import sys
 import urllib.request
 
 LIST_URL = ("https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsList.do"
-            "?currentPageNo=1&recordCountPerPage=30&searchIntrstCoYn=N")
+            "?currentPageNo=1&recordCountPerPage=100&searchIntrstCoYn=N")
 DETAIL_URL = "https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsDtl.do?newsId={}&rprsArtcYn=N"
-COUNT = 4
+LOOKBACK_DAYS = 3
+KST = datetime.timezone(datetime.timedelta(hours=9))
 MENTION = "<@1160584449222774914>"
 SEEN_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "memory", "news_seen.json")
@@ -62,9 +65,13 @@ def save_seen(seen):
 
 
 def render(items):
-    lines = [f"{MENTION} 📰 오늘의 취업뉴스 {len(items)}개", ""]
-    for i, n in enumerate(items, 1):
-        lines.append(f"{i}. **{n['title']}** ({n['press']}, {n['date'][5:].replace('-', '/')})")
+    lines = [f"{MENTION} 📰 새 취업뉴스 {len(items)}개"]
+    day = None
+    for n in items:
+        if n["date"] != day:
+            day = n["date"]
+            lines += ["", f"🗓️ **{day[5:].replace('-', '/')}**"]
+        lines.append(f"- {n['title']} ({n['press']})")
         lines.append(f"<{DETAIL_URL.format(n['id'])}>")
     return "\n".join(lines)
 
@@ -77,10 +84,12 @@ def main():
         print(f"{MENTION} 📰 고용24 취업뉴스를 못 불러왔어요 ({type(e).__name__}). 나중에 다시 확인해 주세요.")
         return
     if mode == "--all":
-        print(render(news[:COUNT]) if news else "기사를 찾지 못했어요.")
+        latest = [n for n in news if news and n["date"] == news[0]["date"]]
+        print(render(latest) if latest else "기사를 찾지 못했어요.")
         return
     seen = load_seen()
-    fresh = [n for n in news if n["id"] not in seen][:COUNT]
+    since = (datetime.datetime.now(KST).date() - datetime.timedelta(days=LOOKBACK_DAYS)).isoformat()
+    fresh = [n for n in news if n["id"] not in seen and n["date"] >= since]
     if not fresh:
         print("NO_REPLY")
         return

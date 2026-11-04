@@ -14,7 +14,7 @@
 | 플랫폼 | OpenClaw `2026.10.7` (npm 전역 설치) |
 | 모델 | `google/gemini-3.5-flash-lite` (Google 플러그인) |
 | 대화 채널 | Discord 봇 (허용된 사용자만 응답, 멘션 없이도 응답) |
-| 주요 기능 | 아침 8시 브리핑(시간표·일정·D-day·NCS), **아침 8시 취업뉴스 4개**, 밤 10:20 자습실 알림(월~목, 공휴일 제외), **저녁 6시 고졸 채용 공고 알림** |
+| 주요 기능 | 아침 8시 브리핑(시간표·일정·D-day·NCS), **아침 8시 새 취업뉴스 전부(링크)**, 밤 10:20 자습실 알림(월~목, 공휴일 제외), **저녁 6시 고졸 채용 공고 알림** |
 | Gateway | 로컬 전용 `127.0.0.1:18789`, launchd 서비스로 상시 실행 |
 
 ## 폴더 구조
@@ -32,7 +32,7 @@ workspace/              ← ~/.openclaw/workspace 를 그대로 복사한 것 (�
   tools/dday.py         schedule.md 의 [D-day] 일정 남은 날짜 계산
   tools/school.py       NEIS 급식·시간표 조회 (NEIS_API_KEY 필요)
   tools/jobs.py         고졸 채용 공고 알리미 (잡알리오 공기업 + 금융권 뉴스, 키 필요 없음)
-  tools/news.py         고용24 취업뉴스 새 기사 4개 링크 (키 필요 없음)
+  tools/news.py         고용24 취업뉴스 새 기사 전부 링크 (키 필요 없음)
   tools/dorm_reminder.py 자습실 알림 (월~목, NEIS 학사일정의 공휴일·휴업일 제외)
 config/
   openclaw.json         ~/.openclaw/openclaw.json 사본 (토큰 값은 <REDACTED>)
