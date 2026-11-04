@@ -48,6 +48,32 @@
     "effectiveAgentId": "main"
   },
   {
+    "id": "069d402c-fafc-42ce-82eb-026dbc6e71e6",
+    "name": "news-briefing",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 8 * * *",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/news.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace"
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "3d816da0-de9f-4cf2-b715-99eb778d7554",
     "name": "아침 8시 할 일 체크",
     "enabled": true,

@@ -118,6 +118,11 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
 - Never invent companies, deadlines, or links. Use only the script output, and remind the user to check in the posting itself whether there is a 고졸 track.
 - `memory/jobs_seen.json` records postings already announced. Do not edit it by hand.
 
+**취업뉴스 (news):** Every day at 08:00, automation `069d402c-fafc-42ce-82eb-026dbc6e71e6` runs `tools/news.py`, which posts the 4 newest unseen articles from 고용24 취업뉴스 (work24.go.kr) with links. `memory/news_seen.json` records articles already sent; do not edit it by hand.
+
+- When the user asks for news in chat ("뉴스 보여줘"), run `python3 /Users/jjoyeongjae/.openclaw/workspace/tools/news.py --all` through `exec` and show its output. Never run it without `--all` in chat: that marks articles as sent and the 08:00 message would skip them.
+- Never invent headlines or links. Do not create another news automation.
+
 **GitHub backup:** This workspace is already backed up to the private repo `xyyj-z/mr.kim` every night at 23:00 by a macOS launchd job, not by OpenClaw. The backup repo is `~/.openclaw-backup` (script `backup.sh`, log `backup.log`), separate from this workspace.
 
 - The `.git` folder inside this workspace is OpenClaw's own and has no commits. That is normal. It is not the backup. Never `git init`, commit, add a remote, or push from this workspace, and never offer to "set up" a backup.
