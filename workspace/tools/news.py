@@ -9,13 +9,19 @@
   python3 tools/news.py          새 기사 전부 출력 + 보낸 것으로 기록 (자동 작업용)
   python3 tools/news.py --all    가장 최근 날짜 기사 전부 출력, 기록 안 함 (채팅에서 물어볼 때)
   python3 tools/news.py --dry    새 기사 전부 출력, 기록 안 함 (테스트용)
+  python3 tools/news.py --wait   아침 브리핑이 먼저 도착할 때까지 기다린 뒤 --new와 같음 (08:00 자동 작업용)
+
+08:00에는 브리핑과 뉴스가 같이 시작하는데, 영재는 뉴스가 브리핑 뒤에 오길 원한다 (2026-11-05).
+--wait는 브리핑 자동 작업의 오늘 실행이 끝날 때까지 20초마다 확인하고, 30분이 지나면 그냥 보낸다.
 """
 import datetime
 import html
 import json
 import os
 import re
+import subprocess
 import sys
+import time
 import urllib.request
 
 LIST_URL = ("https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsList.do"
@@ -24,6 +30,9 @@ DETAIL_URL = "https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsDtl.do?newsId=
 LOOKBACK_DAYS = 3
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MENTION = "<@1160584449222774914>"
+OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
+BRIEFING_JOB = "3d816da0-de9f-4cf2-b715-99eb778d7554"  # 아침 8시 할 일 체크
+WAIT_LIMIT_S = 30 * 60
 SEEN_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "memory", "news_seen.json")
 
@@ -64,6 +73,32 @@ def save_seen(seen):
         json.dump(sorted(seen)[-500:], f, ensure_ascii=False, indent=1)
 
 
+def briefing_done_today():
+    """아침 브리핑 자동 작업이 오늘 08:00 이후 실행을 마쳤으면 True."""
+    env = dict(os.environ, PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:" + os.environ.get("PATH", ""))
+    out = subprocess.run([OPENCLAW, "cron", "runs", BRIEFING_JOB, "--limit", "1", "--json"],
+                         capture_output=True, text=True, timeout=60, env=env).stdout
+    data = json.loads(out[out.index("{"):])
+    runs = data.get("runs") or data.get("entries") or []
+    if not runs:
+        return False
+    today_8 = datetime.datetime.now(KST).replace(hour=8, minute=0, second=0, microsecond=0)
+    run = runs[0]
+    return run.get("action") == "finished" and run.get("runAtMs", 0) >= today_8.timestamp() * 1000
+
+
+def wait_for_briefing():
+    deadline = time.time() + WAIT_LIMIT_S
+    while time.time() < deadline:
+        try:
+            if briefing_done_today():
+                time.sleep(5)  # 디스코드 전송이 끝날 여유
+                return
+        except Exception:
+            pass  # 확인 실패는 다시 시도, 30분 지나면 그냥 보낸다
+        time.sleep(20)
+
+
 def render(items):
     lines = [f"{MENTION} 📰 새 취업뉴스 {len(items)}개"]
     day = None
@@ -78,6 +113,8 @@ def render(items):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "--new"
+    if mode == "--wait":
+        wait_for_briefing()
     try:
         news = fetch_news()
     except Exception as e:
