@@ -1,0 +1,1 @@
+[main/sessions/main/c796c8ee-be23-496d-a44f-d19855f02816#L662] User: [Queued user message from a previous active turn; preserved as context only. Continue with the active prompt below.] [OpenClaw heartbeat poll] Continue the current task from the existing transcript, preserving completed work. If an action was interrupted, inspect its state 
