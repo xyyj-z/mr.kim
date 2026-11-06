@@ -1,5 +1,36 @@
 [
   {
+    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
+    "displayName": "저녁 6시 고졸 채용 공고 알림",
+    "name": "job-alert",
+    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 18 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "timeoutSeconds": 180
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastDeliveryError": "cron: job execution timed out",
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
     "declarationKey": "heartbeat:main",
     "displayName": "Heartbeat (main)",
@@ -16,6 +47,7 @@
     "payload": {
       "kind": "heartbeat"
     },
+    "lastRunError": "cron: job execution timed out",
     "effectiveAgentId": "main"
   },
   {
@@ -103,36 +135,6 @@
     "scheduledToolPolicy": {
       "version": 1,
       "mode": "trusted"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
-    "displayName": "저녁 6시 고졸 채용 공고 알림",
-    "name": "job-alert",
-    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "0 18 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "timeoutSeconds": 180
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
     },
     "effectiveAgentId": "main"
   },
