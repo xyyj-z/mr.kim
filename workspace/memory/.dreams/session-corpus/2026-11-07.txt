@@ -1,0 +1,10 @@
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1421] User: 오늘 할 일 뭐 남았지?
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1451] Assistant: 오늘 아직 등록된 할 일 목록이 따로 없네! 영재, 오늘 할 일 적어둘까? 참고로 다가오는 일정은 이거야: - 11월 9일 (월): 점심 진로 상담 - 11월 14일 (토): SQLD 시험 (D-7) 오늘 할 일 있으면 말해줘, 바로 메모해 둘게! 🎩
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1452] User: 아니 어제 할 일
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1458] Assistant: 어제(11월 6일) 남았던 할 일 목록이야! - [ ] 계층 쿼리 - [ ] PIVOT 절과 UNPIVOT 절 - [ ] 정규표현식 - [ ] 적중예상문제 풀기 - [✅] 뉴스 읽기 이거 다 SQLD 공부 관련이네! 오늘 이어서 할까? 🎩
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1459] User: 계층 쿼리 끝냈어
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1467] Assistant: 수고했어! '계층 쿼리' 완료 체크해 뒀어. 🎩
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1468] User: 순공 1시간으로 todo-log 올려줘
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1479] Assistant: <@1160584449222774914> 📋 **2026-11-06** - ✅ 계층 쿼리 - ❌ PIVOT 절과 UNPIVOT 절 - ❌ 정규표현식 - ❌ 적중예상문제 풀기 - ✅ 뉴스 읽기 ⏱️ **순공 시간:** 1시간
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L1490] Assistant: todo-log에 깔끔하게 올려뒀어! 수고했어 영재. 🎩
+[main/sessions/main/b43bcb65-39bf-4cd0-bba5-56c14a496513#L77] Assistant: <@1160584449222774914> 📋 **2026-11-06** - ✅ 계층 쿼리 - ❌ PIVOT 절과 UNPIVOT 절 - ❌ 정규표현식 - ❌ 적중예상문제 풀기 - ✅ 뉴스 읽기 ⏱️ **순공 시간:** 1시간

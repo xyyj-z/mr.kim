@@ -94,14 +94,22 @@ def meal(day):
     return "\n".join(lines)
 
 
+# 주말·공휴일·휴업일이면 시간표 대신 이 한 줄만 출력한다. 아침 브리핑은 이 줄을 보면
+# 시간표 부분을 통째로 뺀다 (2026-11-07: 토요일에 '1~4교시 토요휴업일'이 나와서).
+NO_CLASS = "수업 없는 날"
+NO_CLASS_WORDS = ("휴업일", "공휴일", "방학")
+
+
 def timetable(day):
+    if day.weekday() >= 5:
+        return NO_CLASS
     rows = fetch("hisTimetable", {
         "ALL_TI_YMD": day.strftime("%Y%m%d"),
         "GRADE": GRADE,
         "CLASS_NM": CLASS_NM,
     })
-    if not rows:
-        return "시간표 정보 없음 (주말, 방학 또는 미등록)"
+    if not rows or all(any(w in r["ITRT_CNTNT"] for w in NO_CLASS_WORDS) for r in rows):
+        return NO_CLASS
     rows.sort(key=lambda r: int(r["PERIO"]))
     lines = [f"{r['PERIO']}교시 {r['ITRT_CNTNT']}" for r in rows]
     if not api_key() and len(rows) >= 5:
