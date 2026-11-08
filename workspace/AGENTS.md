@@ -158,6 +158,7 @@ Use `meal`, `timetable`, or `all`, then `today`, `tomorrow`, or `YYYYMMDD`. The 
    - Every item is a `- ` bullet starting with `✅` (done) or `❌` (not done). No `[ ]` brackets, no leading spaces.
    - Leave out the `⏱️` line only if the user gave no 순공 시간.
    - On 2026-10-29 a log was posted without the header, bullets, or bold 순공 line. That was a mistake; always use the template.
+   - **Corrections** ("이거 다 했다고 수정좀", "순공 시간 바꿔줘"): never post a new log. Mark `[x]` in the same `memory/YYYY-MM-DD.md` the log came from, then `message edit` the existing log message in `todo-log💻` with the **whole** list (same date, every item, 순공 line). Do not create a memory file for the new day. On 2026-11-08 at 01:58 a correction was posted as a new one-item log dated `2026-11-08`; that was wrong.
 
 - When the user says a task is done ("다 풀었다", "했어"), only mark it `[x]` in `memory/YYYY-MM-DD.md` and reply briefly in the current channel. Do not post the updated list anywhere, and do not edit the morning message in `todo-list🙉`.
 - Earlier conversation turns where you posted progress updates were mistakes. Do not copy them.
