@@ -14,7 +14,7 @@
 | 플랫폼 | OpenClaw `2026.10.7` (npm 전역 설치) |
 | 모델 | `google/gemini-3.5-flash-lite` (Google 플러그인) |
 | 대화 채널 | Discord 봇 (허용된 사용자만 응답, 멘션 없이도 응답) |
-| 주요 기능 | 아침 8시 브리핑(시간표·일정·D-day·NCS), **아침 8시 새 취업뉴스 전부(링크)**, 밤 10:20 자습실 알림(월~목, 공휴일 제외), **저녁 6시 고졸 채용 공고 알림** |
+| 주요 기능 | 아침 8시 브리핑(시간표·일정·D-day·NCS), **아침 8시 새 취업뉴스 전부(링크)**, 밤 10:10 자습실 알림(월~목, 공휴일 제외), **저녁 6시 고졸 채용 공고 알림**, 안 온 메시지 자동 재전송(delivery-guard) |
 | Gateway | 로컬 전용 `127.0.0.1:18789`, launchd 서비스로 상시 실행 |
 
 ## 폴더 구조
@@ -34,6 +34,9 @@ workspace/              ← ~/.openclaw/workspace 를 그대로 복사한 것 (�
   tools/jobs.py         고졸 채용 공고 알리미 (잡알리오 공기업 + 금융권 뉴스, 키 필요 없음)
   tools/news.py         고용24 취업뉴스 새 기사 전부 링크 (키 필요 없음)
   tools/dorm_reminder.py 자습실 알림 (월~목, NEIS 학사일정의 공휴일·휴업일 제외)
+  tools/coding.py      오늘 코테 (Python / SQL 하루씩 번갈아 5문제)
+  tools/delivery_guard.py 자동 메시지 4개가 실제로 도착했는지 확인, 실패하면 다시 실행
+  tools/delivery.py    뉴스·채용 공고 중 전송 실패한 항목을 다음에 다시 보내게 하는 도우미
 config/
   openclaw.json         ~/.openclaw/openclaw.json 사본 (토큰 값은 <REDACTED>)
   env.example           ~/.openclaw/.env 의 키 이름만 (값은 비어 있음)
