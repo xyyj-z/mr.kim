@@ -46,6 +46,9 @@
       },
       "models": {
         "google/gemini-3.5-flash-lite": {}
+      },
+      "heartbeat": {
+        "target": "none"
       }
     },
     "entries": {

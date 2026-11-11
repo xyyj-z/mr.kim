@@ -161,7 +161,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
