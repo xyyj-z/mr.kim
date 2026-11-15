@@ -43,7 +43,6 @@
     "payload": {
       "kind": "heartbeat"
     },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
