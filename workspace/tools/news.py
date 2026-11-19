@@ -121,8 +121,10 @@ def main():
     try:
         news = fetch_news()
     except Exception as e:
-        print(f"{MENTION} 📰 고용24 취업뉴스를 못 불러왔어요 ({type(e).__name__}). 나중에 다시 확인해 주세요.")
-        return
+        # 오류 문구를 보내지 않고 실패로 끝낸다. delivery-guard가 15분 뒤 다시 실행한다 (2026-11-19).
+        print("NO_REPLY")
+        print(f"고용24 취업뉴스 조회 실패: {e}", file=sys.stderr)
+        sys.exit(1)
     if mode == "--all":
         latest = [n for n in news if news and n["date"] == news[0]["date"]]
         print(render(latest) if latest else "기사를 찾지 못했어요.")

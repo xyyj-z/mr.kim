@@ -108,7 +108,10 @@
           ]
         }
       },
-      "responsePrefix": "<@1160584449222774914>\n"
+      "responsePrefix": "<@1160584449222774914>\n",
+      "streaming": {
+        "mode": "off"
+      }
     }
   },
   "skills": {

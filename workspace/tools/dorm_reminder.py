@@ -1,10 +1,16 @@
 #!/usr/bin/env python3
 """밤 22:10 자습실 알림 (2026-11-10에 22:20에서 바꿈). 영재는 월~목에만 기숙사를 쓴다 (2026-11-01 요청).
 
-금~일, 그리고 NEIS 학사일정에 '공휴일'·'휴업일'로 잡힌 날은 NO_REPLY를 출력해서
-아무것도 보내지 않는다. NEIS 조회가 실패하면 알림을 놓치지 않도록 그냥 보낸다.
+금~일, 그리고 NEIS 학사일정에 '공휴일'·'휴업일'로 잡힌 날은 아무것도 보내지 않는다.
+NEIS 조회가 실패하면 알림을 놓치지 않도록 그냥 보낸다.
 
-사용법: python3 tools/dorm_reminder.py [YYYY-MM-DD]
+2026-11-18부터는 메시지를 직접 한 번만 보낸다 (tools/discord_once.py). 그날 22:00 이후 이미
+올라가 있으면 안 보내고, 항상 NO_REPLY를 출력한다. 11/18에 네트워크가 끊겼다 붙으면서
+OpenClaw가 같은 알림을 3번 보낸 일이 있어서 바꿨다. 끝내 못 보내면 종료 코드 1로 끝나서
+delivery-guard가 다시 실행한다 (다시 실행돼도 이미 올라간 걸 확인하니 중복되지 않는다).
+
+사용법: python3 tools/dorm_reminder.py [YYYY-MM-DD] [--dry]
+
 """
 import datetime
 import os
@@ -12,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import school  # noqa: E402
+import discord_once  # noqa: E402
 
 MESSAGE = "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩"
 DORM_DAYS = (0, 1, 2, 3)  # 월·화·수·목
@@ -28,16 +35,28 @@ def day_off(day):
 
 
 def main():
-    day = (datetime.date.fromisoformat(sys.argv[1]) if len(sys.argv) > 1
+    args = [a for a in sys.argv[1:] if not a.startswith("--")]
+    dry = "--dry" in sys.argv
+    day = (datetime.date.fromisoformat(args[0]) if args
            else datetime.datetime.now(school.KST).date())
     if day.weekday() not in DORM_DAYS:
-        print("NO_REPLY")
+        print("NO_REPLY" if not dry else "보내지 않음 (금~일)")
         return
     try:
         off = day_off(day)
     except Exception:
         off = None
-    print("NO_REPLY" if off else MESSAGE)
+    if off:
+        print("NO_REPLY" if not dry else f"보내지 않음 ({off})")
+        return
+    if dry:
+        print(f"보냄: {MESSAGE}")
+        return
+    since = datetime.datetime.combine(day, datetime.time(22, 0), tzinfo=school.KST)
+    ok = discord_once.send_once(discord_once.ASSISTANT, MESSAGE, since)
+    print("NO_REPLY")
+    if not ok:
+        sys.exit(1)
 
 
 if __name__ == "__main__":

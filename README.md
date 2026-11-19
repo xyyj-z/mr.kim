@@ -37,6 +37,8 @@ workspace/              ← ~/.openclaw/workspace 를 그대로 복사한 것 (�
   tools/coding.py      오늘 코테 (Python / SQL 하루씩 번갈아 5문제)
   tools/delivery_guard.py 자동 메시지 4개가 실제로 도착했는지 확인, 실패하면 다시 실행
   tools/delivery.py    뉴스·채용 공고 중 전송 실패한 항목을 다음에 다시 보내게 하는 도우미
+  tools/discord_once.py 메시지를 한 번만 보내기 + 10분 안에 똑같이 여러 번 올라간 메시지 지우기
+  tools/todo_autolog.py 새벽 4시에 전날 todo-log 자동 업로드 (이미 올렸으면 안 함)
 config/
   openclaw.json         ~/.openclaw/openclaw.json 사본 (토큰 값은 <REDACTED>)
   env.example           ~/.openclaw/.env 의 키 이름만 (값은 비어 있음)

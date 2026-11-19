@@ -6,6 +6,7 @@
   - 08:00 취업뉴스           (매일)
   - 18:00 채용 공고          (매일)
   - 22:10 자습실 알림        (월~목)
+  - 04:00 todo-log 자동 업로드 (매일, 2026-11-19 추가)
 
 예전에 안 온 날의 원인: Gemini 시간 초과·사용량 초과(브리핑 11/3, 11/9), 맥북이 막 깨서
 디스코드 연결 전에 보내다 실패(브리핑 11/4), 사이트가 느려서 시간 초과(채용 공고 11/6).
@@ -20,6 +21,8 @@
   - 실패만 있으면 → 다시 실행 (작업마다 하루 최대 3번)
 뉴스·채용 공고는 전송에 실패한 항목을 다음 실행 때 다시 보낸다 (tools/delivery.py).
 항상 NO_REPLY를 출력한다. 다시 실행된 작업이 원래 메시지를 보낸다.
+매번 마지막에 #assistant에서 10분 안에 똑같이 두 번 이상 올라간 김비서 메시지를 찾아 첫 번째만 남기고
+지운다 (네트워크가 끊겼다 붙을 때 OpenClaw가 같은 메시지를 다시 보내는 문제, 2026-11-18).
 
 사용법: python3 tools/delivery_guard.py [--dry]   (--dry: 판단만 출력, 아무것도 실행 안 함)
 """
@@ -29,6 +32,8 @@ import os
 import subprocess
 import sys
 import time
+
+import discord_once
 
 OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
 KST = datetime.timezone(datetime.timedelta(hours=9))
@@ -44,6 +49,7 @@ JOBS = [
     ("취업뉴스", "069d402c-fafc-42ce-82eb-026dbc6e71e6", (8, 0), (12, 0), range(7)),
     ("채용 공고", "28a71ccb-e6dd-4552-90cb-4b79c636ecb2", (18, 0), (23, 59), range(7)),
     ("자습실 알림", "cb63d0d9-fccd-447e-8b69-54827694af5d", (22, 10), (22, 59), range(4)),
+    ("todo-log 자동", "7532499d-0f29-4a93-8274-594e17532c5f", (4, 0), (23, 59), range(7)),
 ]
 
 
@@ -123,7 +129,12 @@ def main():
         os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
         with open(LOG_PATH, "w") as f:
             json.dump({k: v for k, v in log.items() if k >= keep and v}, f, indent=1)
-    print("\n".join(report) or "지금 확인할 작업 없음" if dry else "NO_REPLY")
+    try:
+        removed = discord_once.delete_duplicates(dry=dry)
+    except Exception as e:
+        removed = f"확인 실패 {type(e).__name__}"
+    report.append(f"중복 메시지 {'찾음' if dry else '지움'}: {removed}")
+    print("\n".join(report) if dry else "NO_REPLY")
 
 
 if __name__ == "__main__":

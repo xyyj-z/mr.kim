@@ -187,14 +187,19 @@ def main():
     new_alio = [j for j in alio if j["id"] not in seen]
     new_news = [n for n in news if n["id"] not in seen]
     if not new_alio and not new_news:
-        print("\n".join(f"⚠️ {e}" for e in errors) if errors else "NO_REPLY")
+        print("NO_REPLY")
+        if errors:
+            # 인터넷이 끊겼을 때 오류 문구만 보내지 않는다. 실패로 끝내면 delivery-guard가
+            # 15분 뒤 다시 실행한다 (11/13·11/17에 오류 문구만 간 일 때문에, 2026-11-19).
+            print("; ".join(errors), file=sys.stderr)
+            sys.exit(1)
         return
 
     today = datetime.datetime.now(KST).strftime("%m월 %d일")
     print(render(new_alio, new_news,
                  f"{MENTION} 🎩 {today} 새로 올라온 고졸 채용 공고가 있어요! (공기업 {len(new_alio)} · 금융 소식 {len(new_news)})"))
     for e in errors:
-        print(f"⚠️ {e}")
+        print(e, file=sys.stderr)  # 한쪽만 실패하면 공고는 보내고 오류 문구는 안 보낸다
     if mode != "--dry":
         save_seen(seen | {j["id"] for j in alio} | {n["id"] for n in news})
         delivery.mark_pending(SEEN_PATH, {j["id"] for j in new_alio} | {n["id"] for n in new_news})
