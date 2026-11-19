@@ -10,6 +10,7 @@
 import datetime
 import json
 import os
+import re
 import subprocess
 import time
 
@@ -47,8 +48,18 @@ def recent_bot_messages(target, limit=30):
     return msgs
 
 
+MENTION_RE = re.compile(r"<@!?\d+>")
+
+
+def core(text):
+    """멘션과 공백을 뺀 본문. OpenClaw가 `message send` 앞에 멘션 줄을 자동으로 붙이기 때문에
+    (11/19 22:21에 이걸 몰라서 '이미 보냄' 확인이 안 맞고 자습실 알림이 4번 갔다) 본문만 비교한다."""
+    return " ".join(MENTION_RE.sub(" ", text).split())
+
+
 def already_posted(target, text, since):
-    return any(m["content"] == text.strip() and m["ts"] >= since for m in recent_bot_messages(target))
+    want = core(text)
+    return any(core(m["content"]) == want and m["ts"] >= since for m in recent_bot_messages(target))
 
 
 def send_once(target, text, since, attempts=4):
@@ -79,7 +90,7 @@ def delete_duplicates(target=ASSISTANT, window_min=10, dry=False):
     for m in msgs:
         if m["ts"] < cutoff or not m["content"]:
             continue
-        dup = any(k["content"] == m["content"] and
+        dup = any(core(k["content"]) == core(m["content"]) and
                   m["ts"] - k["ts"] <= datetime.timedelta(minutes=window_min) for k in kept)
         if dup:
             removed += 1

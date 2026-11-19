@@ -5,7 +5,7 @@
 - 구글 뉴스: 은행·금융권 고졸/특성화고/마이스터고 채용 기사 (시중은행은 잡알리오에 안 올라옴)
 
 사용법:
-  python3 tools/jobs.py           새로 올라온 것만 출력하고 '본 공고'로 기록 (없으면 NO_REPLY)
+  python3 tools/jobs.py           새로 올라온 것만 출력하고 '본 공고'로 기록 (없으면 '새 공고 없음' 한 줄, 조회 실패면 NO_REPLY + 종료 코드 1)
   python3 tools/jobs.py --all     지금 진행 중인 공고 전체 출력 (기록 안 함)
   python3 tools/jobs.py --dry     새 공고 출력만 하고 기록은 안 함 (테스트용)
 """
@@ -187,12 +187,16 @@ def main():
     new_alio = [j for j in alio if j["id"] not in seen]
     new_news = [n for n in news if n["id"] not in seen]
     if not new_alio and not new_news:
-        print("NO_REPLY")
         if errors:
+            print("NO_REPLY")
             # 인터넷이 끊겼을 때 오류 문구만 보내지 않는다. 실패로 끝내면 delivery-guard가
             # 15분 뒤 다시 실행한다 (11/13·11/17에 오류 문구만 간 일 때문에, 2026-11-19).
             print("; ".join(errors), file=sys.stderr)
             sys.exit(1)
+        # 새 공고가 없는 날에도 알려준다 (영재 요청, 2026-11-19)
+        today = datetime.datetime.now(KST).strftime("%m월 %d일")
+        print(f"{MENTION} 🎩 {today}에는 새로 올라온 고졸 채용 공고가 없어요. "
+              f"(지금 진행 중인 공고 {len(alio)}건, 보고 싶으면 '채용 공고 보여줘'라고 말해 줘)")
         return
 
     today = datetime.datetime.now(KST).strftime("%m월 %d일")

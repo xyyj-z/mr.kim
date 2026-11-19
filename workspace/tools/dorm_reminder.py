@@ -20,7 +20,8 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import school  # noqa: E402
 import discord_once  # noqa: E402
 
-MESSAGE = "<@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩"
+# 멘션은 OpenClaw가 맨 앞에 자동으로 붙인다 (직접 쓰면 @영재가 두 번 나옴, 2026-11-19).
+MESSAGE = "자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩"
 DORM_DAYS = (0, 1, 2, 3)  # 월·화·수·목
 OFF_KINDS = ("공휴일", "휴업일")
 
