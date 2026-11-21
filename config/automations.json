@@ -190,6 +190,7 @@
       "to": "channel:1563761465314254948"
     },
     "lastRunError": "command exited with code 1",
+    "lastFailureNotificationDelivered": true,
     "effectiveAgentId": "main"
   },
   {
