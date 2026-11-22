@@ -43,7 +43,6 @@
     "payload": {
       "kind": "heartbeat"
     },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
@@ -129,6 +128,8 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "lastRunError": "Agent main has not completed startup inspection and preparation. Inspection and writable admission continue after the Gateway listener binds.\nSessions remain unavailable until background inspection and preparation finish. If they cannot complete, stop the Gateway, run \"openclaw doctor --fix\", and restart.",
+    "lastDeliveryError": "Agent main has not completed startup inspection and preparation. Inspection and writable admission continue after the Gateway listener binds.\nSessions remain unavailable until background inspection and preparation finish. If they cannot complete, stop the Gateway, run \"openclaw doctor --fix\", and restart.",
     "effectiveAgentId": "main"
   },
   {
@@ -189,8 +190,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "lastRunError": "command exited with code 1",
-    "lastFailureNotificationDelivered": true,
     "effectiveAgentId": "main"
   },
   {
