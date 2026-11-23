@@ -39,6 +39,7 @@ workspace/              ← ~/.openclaw/workspace 를 그대로 복사한 것 (�
   tools/delivery.py    뉴스·채용 공고 중 전송 실패한 항목을 다음에 다시 보내게 하는 도우미
   tools/discord_once.py 메시지를 한 번만 보내기 + 10분 안에 똑같이 여러 번 올라간 메시지 지우기
   tools/todo_autolog.py 새벽 4시에 전날 todo-log 자동 업로드 (이미 올렸으면 안 함)
+  tools/todo_log.py    todo-log를 정해진 틀로 올리거나 이미 있는 로그를 고침 (김비서가 직접 쓰지 않고 이걸 실행)
 config/
   openclaw.json         ~/.openclaw/openclaw.json 사본 (토큰 값은 <REDACTED>)
   env.example           ~/.openclaw/.env 의 키 이름만 (값은 비어 있음)
