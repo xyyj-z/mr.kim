@@ -134,6 +134,12 @@ def main():
     except Exception as e:
         removed = f"확인 실패 {type(e).__name__}"
     report.append(f"중복 메시지 {'찾음' if dry else '지움'}: {removed}")
+    try:
+        import todo_log
+        fixed = todo_log.repair(dry=dry)
+    except Exception as e:
+        fixed = f"확인 실패 {type(e).__name__}"
+    report.append(f"todo-log 틀 {'다름' if dry else '고침'}: {fixed}")
     print("\n".join(report) if dry else "NO_REPLY")
 
 

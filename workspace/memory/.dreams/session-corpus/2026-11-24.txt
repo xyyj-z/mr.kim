@@ -1,0 +1,2 @@
+[main/sessions/main/c796c8ee-be23-496d-a44f-d19855f02816#L2088] User: Continue the current task from the existing transcript, preserving completed work. If an action was interrupted, inspect its state before deciding whether to retry it. Do not restart the task or repeat completed actions.
+[main/sessions/main/c796c8ee-be23-496d-a44f-d19855f02816#L2089] Assistant: `NO_REPLY`

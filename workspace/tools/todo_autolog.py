@@ -71,6 +71,12 @@ def main():
         print("NO_REPLY" if not dry else f"{day}: 할 일 파일이 없거나 비어 있음 → 안 올림")
         return
     if already_posted(day):
+        if not dry:
+            try:
+                import todo_log
+                todo_log.repair()  # 김비서가 손으로 쓴 로그면 틀대로 고침
+            except Exception:
+                pass
         print("NO_REPLY" if not dry else f"{day}: 이미 todo-log에 있음 → 안 올림")
         return
     if dry:

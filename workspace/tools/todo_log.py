@@ -40,8 +40,61 @@ def find_existing(day):
     return None
 
 
+HEADER_RE = re.compile(r"📋 \*\*(\d{4}-\d{2}-\d{2})\*\*")
+
+
+def edit(message_id, text):
+    r = subprocess.run([discord_once.OPENCLAW, "message", "edit", "--channel", "discord", "-t",
+                        todo_autolog.TODO_LOG, "--message-id", message_id, "-m", text],
+                       capture_output=True, text=True, timeout=60, env=discord_once.ENV)
+    return r.returncode == 0
+
+
+def repair(days=7, dry=False):
+    """최근 todo-log 중 정해진 틀과 다른 것(김비서가 손으로 쓴 것)을 메모 파일 기준으로 고친다.
+    같은 날짜 로그가 여러 개면 가장 오래된 것만 남기고 나머지는 지운다. 고친 날짜 목록을 돌려준다."""
+    today = datetime.datetime.now(todo_autolog.KST).date()
+    by_day = {}
+    for m in discord_once.recent_bot_messages(todo_autolog.TODO_LOG, limit=40):
+        h = HEADER_RE.search(m["content"])
+        if not h:
+            continue
+        day = datetime.date.fromisoformat(h.group(1))
+        if (today - day).days <= days:
+            by_day.setdefault(day, []).append(m)
+    fixed = []
+    for day, msgs in by_day.items():
+        msgs.sort(key=lambda m: int(m["id"]))
+        text = todo_autolog.build(day)
+        if text is None:
+            continue
+        if "순공" not in text and re.search(r"순공", msgs[0]["content"]) and dry:
+            continue
+        if text is None:
+            continue
+        keep, extra = msgs[0], msgs[1:]
+        posted = re.search(r"순공 시간:?\**:?\s*(.+)", keep["content"])
+        if posted and "순공" not in text and not dry:
+            set_study(day, posted.group(1).strip())  # 메모 파일에 없던 순공 시간을 잃지 않게
+            text = todo_autolog.build(day)
+        if discord_once.core(keep["content"]) != discord_once.core(text):
+            fixed.append(str(day))
+            if not dry:
+                edit(keep["id"], text)
+        for m in extra:
+            fixed.append(f"{day} 중복 삭제")
+            if not dry:
+                subprocess.run([discord_once.OPENCLAW, "message", "delete", "--channel", "discord", "-t",
+                                todo_autolog.TODO_LOG, "--message-id", m["id"]],
+                               capture_output=True, text=True, timeout=60, env=discord_once.ENV)
+    return fixed
+
+
 def main():
     args = sys.argv[1:]
+    if args and args[0] == "--repair":
+        print(repair(dry="--dry" in args))
+        return
     if not args or args[0].startswith("--"):
         print(__doc__)
         sys.exit(2)
@@ -60,10 +113,7 @@ def main():
         return
     existing = find_existing(day)
     if existing:
-        r = subprocess.run([discord_once.OPENCLAW, "message", "edit", "--channel", "discord", "-t",
-                            todo_autolog.TODO_LOG, "--message-id", existing, "-m", text],
-                           capture_output=True, text=True, timeout=60, env=discord_once.ENV)
-        ok = r.returncode == 0
+        ok = edit(existing, text)
         action = "이미 있던 로그를 고쳤어"
     else:
         since = datetime.datetime.combine(day, datetime.time(0, 0), tzinfo=todo_autolog.KST)
