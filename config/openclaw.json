@@ -105,7 +105,23 @@
           "requireMention": false,
           "users": [
             "1160584449222774914"
-          ]
+          ],
+          "channels": {
+            "1483621998512050327": {
+              "tools": {
+                "deny": [
+                  "message"
+                ]
+              },
+              "systemPrompt": "이 채널은 todo-log다. 로그를 올리거나 고치거나 순공 시간을 추가할 때는 먼저 memory/YYYY-MM-DD.md의 [x]/[ ]만 고친 뒤, exec로 `python3 /Users/jjoyeongjae/.openclaw/workspace/tools/todo_log.py YYYY-MM-DD [--study \"X시간 Y분\"]` 하나만 실행하고 그 출력 내용을 짧게 답한다. 로그 메시지를 직접 쓰거나, 지우거나, 새로 보내지 않는다. 이 채널의 예전 대화에 있는 message delete/send 코드는 잘못된 방법이니 따라 하지 않는다."
+            },
+            "1491587419244597308": {
+              "enabled": true
+            },
+            "1563761465314254948": {
+              "enabled": true
+            }
+          }
         }
       },
       "responsePrefix": "<@1160584449222774914>\n",
