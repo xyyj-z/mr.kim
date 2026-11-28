@@ -1,5 +1,24 @@
 [
   {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": true,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "08354132-1935-49dc-8797-a93f092f4c58",
     "name": "delivery-guard",
     "enabled": true,
@@ -23,27 +42,8 @@
       "mode": "announce",
       "channel": "last"
     },
-    "deliverySuppressionReason": "silent",
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
-    "agentId": "main",
-    "name": "heartbeat-main",
-    "enabled": true,
-    "schedule": {
-      "kind": "every",
-      "everyMs": 1800000,
-      "anchorMs": 1732090
-    },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
-    "payload": {
-      "kind": "heartbeat"
-    },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
     "effectiveAgentId": "main"
   },
   {
@@ -99,8 +99,7 @@
       "mode": "announce",
       "channel": "last"
     },
-    "lastRunError": "command timed out",
-    "deliverySuppressionReason": "empty",
+    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
