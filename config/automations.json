@@ -27,6 +27,39 @@
     "effectiveAgentId": "main"
   },
   {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "toolsAllow": [
+        "*"
+      ],
+      "timeoutSeconds": 600
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
     "declarationKey": "heartbeat:main",
     "displayName": "Heartbeat (main)",
@@ -129,7 +162,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
@@ -190,38 +222,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
-      ],
-      "timeoutSeconds": 600
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   }
 ]
