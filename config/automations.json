@@ -43,6 +43,7 @@
     "payload": {
       "kind": "heartbeat"
     },
+    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
@@ -128,6 +129,7 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "lastRunError": "command exited with code 1",
     "effectiveAgentId": "main"
   },
   {
@@ -188,7 +190,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "lastRunError": "command exited with code 1",
     "effectiveAgentId": "main"
   },
   {

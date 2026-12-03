@@ -1,0 +1,2 @@
+[main/sessions/main/76661cc9-051d-484e-8e61-061f43448d45#L2196] User: ncs 다 했고 순공시간 2시간 40분이야 todo-log ㄱㄱ
+[main/sessions/main/b43bcb65-39bf-4cd0-bba5-56c14a496513#L245] Assistant: <@1160584449222774914> 📋 **2026-12-02** - ✅ sqld 코테 5문제 풀기 - ✅ NCS 수리영역 풀기 ⏱️ **순공 시간:** 2시간 40분
