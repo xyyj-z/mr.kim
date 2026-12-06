@@ -44,6 +44,7 @@
     "payload": {
       "kind": "heartbeat"
     },
+    "lastRunError": "heartbeat skipped: requests-in-flight",
     "effectiveAgentId": "main"
   },
   {
@@ -159,8 +160,6 @@
       "version": 1,
       "mode": "trusted"
     },
-    "lastRunError": "cron: job execution timed out (last phase: model-call-started)",
-    "lastDeliveryError": "cron: job execution timed out (last phase: model-call-started)",
     "effectiveAgentId": "main"
   },
   {
@@ -191,6 +190,7 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "lastRunError": "command exited with code 1",
     "effectiveAgentId": "main"
   },
   {
