@@ -1,5 +1,24 @@
 [
   {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": true,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
+    },
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "08354132-1935-49dc-8797-a93f092f4c58",
     "name": "delivery-guard",
     "enabled": true,
@@ -23,27 +42,41 @@
       "mode": "announce",
       "channel": "last"
     },
-    "deliverySuppressionReason": "silent",
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
     "effectiveAgentId": "main"
   },
   {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
-    "agentId": "main",
-    "name": "heartbeat-main",
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
     "enabled": true,
     "schedule": {
-      "kind": "every",
-      "everyMs": 1800000,
-      "anchorMs": 1732090
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul"
     },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
     "payload": {
-      "kind": "heartbeat"
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "toolsAllow": [
+        "*"
+      ],
+      "timeoutSeconds": 600
     },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
     "effectiveAgentId": "main"
   },
   {
@@ -190,38 +223,7 @@
       "to": "channel:1563761465314254948"
     },
     "lastRunError": "command exited with code 1",
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
-      ],
-      "timeoutSeconds": 600
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "deliverySuppressionReason": "silent",
+    "lastFailureNotificationDelivered": true,
     "effectiveAgentId": "main"
   }
 ]
