@@ -42,41 +42,9 @@
       "mode": "announce",
       "channel": "last"
     },
-    "lastRunError": "command timed out",
     "deliverySuppressionReason": "empty",
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
-      ],
-      "timeoutSeconds": 600
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "lastRunError": "command timed out",
-    "deliverySuppressionReason": "empty",
+    "lastFailureNotificationDelivered": false,
+    "lastFailureNotificationDeliveryError": "Refusing implicit isolated cron delivery: the target would be inherited from the shared agent-main session bucket's last recipient, which is ambiguous across conversations and can deliver to the wrong room (and replay there after a restart). Set delivery.channel and delivery.to explicitly, or run the cron from a session that carries its own delivery context.",
     "effectiveAgentId": "main"
   },
   {
@@ -222,8 +190,39 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "lastRunError": "command exited with code 1",
-    "lastFailureNotificationDelivered": true,
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "toolsAllow": [
+        "*"
+      ],
+      "timeoutSeconds": 600
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
     "effectiveAgentId": "main"
   }
 ]
