@@ -1,24 +1,5 @@
 [
   {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
-    "agentId": "main",
-    "name": "heartbeat-main",
-    "enabled": true,
-    "schedule": {
-      "kind": "every",
-      "everyMs": 1800000,
-      "anchorMs": 1732090
-    },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
-    "payload": {
-      "kind": "heartbeat"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "08354132-1935-49dc-8797-a93f092f4c58",
     "name": "delivery-guard",
     "enabled": true,
@@ -43,8 +24,26 @@
       "channel": "last"
     },
     "deliverySuppressionReason": "empty",
-    "lastFailureNotificationDelivered": false,
-    "lastFailureNotificationDeliveryError": "Refusing implicit isolated cron delivery: the target would be inherited from the shared agent-main session bucket's last recipient, which is ambiguous across conversations and can deliver to the wrong room (and replay there after a restart). Set delivery.channel and delivery.to explicitly, or run the cron from a session that carries its own delivery context.",
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": true,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
+    },
+    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
@@ -190,6 +189,7 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "lastRunError": "command exited with code 1",
     "effectiveAgentId": "main"
   },
   {
