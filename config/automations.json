@@ -1,32 +1,5 @@
 [
   {
-    "id": "08354132-1935-49dc-8797-a93f092f4c58",
-    "name": "delivery-guard",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "5,20,35,50 8-11,18-23 * * *",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/delivery_guard.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "timeoutSeconds": 400
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "last"
-    },
-    "deliverySuppressionReason": "empty",
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
     "declarationKey": "heartbeat:main",
     "displayName": "Heartbeat (main)",
@@ -43,7 +16,6 @@
     "payload": {
       "kind": "heartbeat"
     },
-    "lastRunError": "heartbeat skipped: cron-in-progress",
     "effectiveAgentId": "main"
   },
   {
@@ -129,6 +101,7 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
@@ -159,6 +132,8 @@
       "version": 1,
       "mode": "trusted"
     },
+    "lastRunError": "cron: job execution timed out (last phase: model-call-started)",
+    "lastDeliveryError": "cron: job execution timed out (last phase: model-call-started)",
     "effectiveAgentId": "main"
   },
   {
@@ -189,7 +164,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "lastRunError": "command exited with code 1",
     "effectiveAgentId": "main"
   },
   {
@@ -220,6 +194,34 @@
       "mode": "announce",
       "channel": "discord",
       "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "08354132-1935-49dc-8797-a93f092f4c58",
+    "name": "delivery-guard",
+    "enabled": false,
+    "schedule": {
+      "kind": "cron",
+      "expr": "5,20,35,50 8-11,18-23 * * *",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/delivery_guard.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "timeoutSeconds": 400
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "last"
     },
     "lastRunError": "command timed out",
     "deliverySuppressionReason": "empty",
