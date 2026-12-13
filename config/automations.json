@@ -101,7 +101,6 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
@@ -132,8 +131,6 @@
       "version": 1,
       "mode": "trusted"
     },
-    "lastRunError": "cron: job execution timed out (last phase: model-call-started)",
-    "lastDeliveryError": "cron: job execution timed out (last phase: model-call-started)",
     "effectiveAgentId": "main"
   },
   {
