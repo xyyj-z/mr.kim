@@ -73,7 +73,10 @@ def status(job_id, since_ms):
     """'ok' | 'running' | 'failed' | 'none'"""
     runs = oc_json("cron", "runs", job_id, "--limit", "10", "--json")
     runs = [r for r in (runs.get("runs") or runs.get("entries") or []) if r.get("runAtMs", 0) >= since_ms]
-    if any(run_ok(r) for r in runs):
+    import delivery
+    if delivery.failed_since(job_id, since_ms):
+        pass  # 스크립트가 가져오기 실패를 표시함 → 성공으로 보지 않는다
+    elif any(run_ok(r) for r in runs):
         return "ok"
     job = oc_json("cron", "get", job_id, "--json")
     if isinstance((job.get("state") or {}).get("runningAtMs"), (int, float)):

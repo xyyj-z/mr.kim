@@ -12,7 +12,7 @@
 | 항목 | 내용 |
 |---|---|
 | 플랫폼 | OpenClaw `2026.10.7` (npm 전역 설치) |
-| 모델 | `google/gemini-3.5-flash-lite` (Google 플러그인) |
+| 모델 | `google/gemini-3.5-flash-lite` (Google 플러그인). 한도(429)에 걸리면 `gemini-3.1-flash-lite` → `gemini-3.5-flash` 로 자동 전환. 하트비트 꺼짐(`heartbeat.every: "0m"`), 대화 기록 200KB 넘으면 자동 요약 |
 | 대화 채널 | Discord 봇 (허용된 사용자만 응답, 멘션 없이도 응답) |
 | 주요 기능 | 아침 8시 브리핑(시간표·일정·D-day·NCS), **아침 8시 새 취업뉴스 전부(링크)**, 밤 10:10 자습실 알림(월~목, 공휴일 제외), **저녁 6시 고졸 채용 공고 알림**, 안 온 메시지 자동 재전송(delivery-guard) |
 | Gateway | 로컬 전용 `127.0.0.1:18789`, launchd 서비스로 상시 실행 |
@@ -36,7 +36,7 @@ workspace/              ← ~/.openclaw/workspace 를 그대로 복사한 것 (�
   tools/dorm_reminder.py 자습실 알림 (월~목, NEIS 학사일정의 공휴일·휴업일 제외)
   tools/coding.py      오늘 코테 (Python / SQL 하루씩 번갈아 5문제)
   tools/delivery_guard.py 자동 메시지 4개가 실제로 도착했는지 확인, 실패하면 다시 실행
-  tools/delivery.py    뉴스·채용 공고 중 전송 실패한 항목을 다음에 다시 보내게 하는 도우미
+  tools/delivery.py    뉴스·채용 공고 중 전송 실패한 항목을 다음에 다시 보내게 하는 도우미. 가져오기 실패는 memory/fetch_failed.json에 표시 (exit 1 하면 오류 원문이 디스코드에 올라가서)
   tools/discord_once.py 메시지를 한 번만 보내기 + 10분 안에 똑같이 여러 번 올라간 메시지 지우기
   tools/todo_autolog.py 새벽 4시에 전날 todo-log 자동 업로드 (이미 올렸으면 안 함)
   tools/todo_log.py    todo-log를 정해진 틀로 올리거나 이미 있는 로그를 고침 (김비서가 직접 쓰지 않고 이걸 실행). --repair: 틀이 다른 로그를 메모 파일 기준으로 자동 수정 (delivery-guard, 새벽 4시 작업이 실행)

@@ -18,6 +18,7 @@ import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import school  # noqa: E402
+import delivery  # noqa: E402
 import discord_once  # noqa: E402
 
 # 멘션은 OpenClaw가 맨 앞에 자동으로 붙인다 (직접 쓰면 @영재가 두 번 나옴, 2026-11-19).
@@ -36,6 +37,8 @@ def day_off(day):
 
 
 def main():
+    if "--dry" not in sys.argv:
+        delivery.clear_failed("cb63d0d9-fccd-447e-8b69-54827694af5d")  # 실패 표시는 이번 실행이 실패할 때만 다시 생긴다
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry" in sys.argv
     day = (datetime.date.fromisoformat(args[0]) if args
@@ -57,7 +60,8 @@ def main():
     ok = discord_once.send_once(discord_once.ASSISTANT, MESSAGE, since)
     print("NO_REPLY")
     if not ok:
-        sys.exit(1)
+        delivery.mark_failed("cb63d0d9-fccd-447e-8b69-54827694af5d")  # exit 1 대신: 오류 원문이 디스코드에 안 가게
+        return
 
 
 if __name__ == "__main__":

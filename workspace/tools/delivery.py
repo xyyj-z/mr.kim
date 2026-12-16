@@ -46,3 +46,36 @@ def restore_undelivered(seen, seen_path, job_id):
 def mark_pending(seen_path, ids):
     with open(_pending_path(seen_path), "w") as f:
         json.dump(sorted(ids), f, ensure_ascii=False)
+
+
+# 가져오기 실패 표시 (2026-12-16). 실패해도 exit 1 하지 않는다: exit 1이면 OpenClaw가
+# stdout/stderr 원문을 디스코드에 올려 버린다. 대신 여기 적어 두면 delivery_guard가 보고 다시 돌린다.
+FAILED_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "memory", "fetch_failed.json")
+
+
+def _load_failed():
+    try:
+        with open(FAILED_PATH) as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return {}
+
+
+def mark_failed(job_id):
+    import time
+    data = _load_failed()
+    data[job_id] = int(time.time() * 1000)
+    os.makedirs(os.path.dirname(FAILED_PATH), exist_ok=True)
+    with open(FAILED_PATH, "w") as f:
+        json.dump(data, f)
+
+
+def clear_failed(job_id):
+    data = _load_failed()
+    if data.pop(job_id, None) is not None:
+        with open(FAILED_PATH, "w") as f:
+            json.dump(data, f)
+
+
+def failed_since(job_id, since_ms):
+    return _load_failed().get(job_id, 0) >= since_ms

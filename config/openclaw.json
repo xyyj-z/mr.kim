@@ -42,13 +42,23 @@
     "defaults": {
       "workspace": "/Users/jjoyeongjae/.openclaw/workspace",
       "model": {
-        "primary": "google/gemini-3.5-flash-lite"
+        "primary": "google/gemini-3.5-flash-lite",
+        "fallbacks": [
+          "google/gemini-3.1-flash-lite",
+          "google/gemini-3.5-flash"
+        ]
       },
       "models": {
-        "google/gemini-3.5-flash-lite": {}
+        "google/gemini-3.5-flash-lite": {},
+        "google/gemini-3.1-flash-lite": {},
+        "google/gemini-3.5-flash": {}
       },
       "heartbeat": {
-        "target": "none"
+        "target": "none",
+        "every": "0m"
+      },
+      "compaction": {
+        "maxActiveTranscriptBytes": 200000
       }
     },
     "entries": {
@@ -64,7 +74,10 @@
         },
         "modelPolicy": {
           "allow": [
-            "google/gemini-3.8-flash"
+            "google/gemini-3.8-flash",
+            "google/gemini-3.5-flash-lite",
+            "google/gemini-3.1-flash-lite",
+            "google/gemini-3.5-flash"
           ]
         }
       }

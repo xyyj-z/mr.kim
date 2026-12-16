@@ -122,9 +122,13 @@ def main():
         news = fetch_news()
     except Exception as e:
         # 오류 문구를 보내지 않고 실패로 끝낸다. delivery-guard가 15분 뒤 다시 실행한다 (2026-11-19).
+        # exit 1 하면 OpenClaw가 오류 원문을 디스코드에 올린다. 실패 표시만 남기고 조용히 끝낸다 (2026-12-16).
         print("NO_REPLY")
-        print(f"고용24 취업뉴스 조회 실패: {e}", file=sys.stderr)
-        sys.exit(1)
+        if mode in ("--new", "--wait"):
+            delivery.mark_failed(NEWS_JOB)
+        return
+    if mode in ("--new", "--wait"):
+        delivery.clear_failed(NEWS_JOB)
     if mode == "--all":
         latest = [n for n in news if news and n["date"] == news[0]["date"]]
         print(render(latest) if latest else "기사를 찾지 못했어요.")

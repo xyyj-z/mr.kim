@@ -1,21 +1,66 @@
 [
   {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
-    "agentId": "main",
-    "name": "heartbeat-main",
+    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
+    "displayName": "저녁 6시 고졸 채용 공고 알림",
+    "name": "job-alert",
+    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
     "enabled": true,
     "schedule": {
-      "kind": "every",
-      "everyMs": 1800000,
-      "anchorMs": 1732090
+      "kind": "cron",
+      "expr": "0 18 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
     },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
     "payload": {
-      "kind": "heartbeat"
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "timeoutSeconds": 180
     },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command exited with code 1",
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "toolsAllow": [
+        "*"
+      ],
+      "timeoutSeconds": 600
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
     "effectiveAgentId": "main"
   },
   {
@@ -134,70 +179,6 @@
     "effectiveAgentId": "main"
   },
   {
-    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
-    "displayName": "저녁 6시 고졸 채용 공고 알림",
-    "name": "job-alert",
-    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "0 18 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "timeoutSeconds": 180
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "lastRunError": "command exited with code 1",
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
-      ],
-      "timeoutSeconds": 600
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "lastRunError": "command timed out",
-    "deliverySuppressionReason": "empty",
-    "effectiveAgentId": "main"
-  },
-  {
     "id": "08354132-1935-49dc-8797-a93f092f4c58",
     "name": "delivery-guard",
     "enabled": false,
@@ -223,6 +204,25 @@
     },
     "lastRunError": "command timed out",
     "deliverySuppressionReason": "empty",
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
+    "declarationKey": "heartbeat:main",
+    "displayName": "Heartbeat (main)",
+    "agentId": "main",
+    "name": "heartbeat-main",
+    "enabled": false,
+    "schedule": {
+      "kind": "every",
+      "everyMs": 1800000,
+      "anchorMs": 1732090
+    },
+    "sessionTarget": "main",
+    "wakeMode": "next-heartbeat",
+    "payload": {
+      "kind": "heartbeat"
+    },
     "effectiveAgentId": "main"
   }
 ]

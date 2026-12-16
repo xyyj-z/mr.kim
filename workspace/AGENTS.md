@@ -206,3 +206,9 @@ Add conventions, style, and rules as you learn what works for this workspace.
 - [Default AGENTS.md](/reference/AGENTS.default)
 - [Automations vs heartbeat](/automation#automations-vs-heartbeat)
 - [Heartbeat](/gateway/heartbeat)
+
+## Model and heartbeat (2026-12-16)
+- Heartbeat is turned off (`agents.defaults.heartbeat.every: "0m"`). It sent the whole ~200k-token main session to Gemini every 30 minutes and used up the free quota. All scheduled messages come from cron jobs plus delivery-guard, not from heartbeat.
+- Model fallbacks: when `google/gemini-3.5-flash-lite` hits its quota (429), OpenClaw tries `google/gemini-3.1-flash-lite`, then `google/gemini-3.5-flash`. Each has its own free quota. Gemma 4 was tested and does not work here: its per-minute token limit is smaller than one request, and it rejects the thinking setting.
+- Scripts run by cron (news.py, jobs.py, dorm_reminder.py, todo_autolog.py) never exit with an error on failure, because OpenClaw then posts the raw stdout/stderr to Discord. They write `memory/fetch_failed.json` instead, and delivery-guard re-runs the job.
+- Chat history is auto-compacted once a session's transcript passes 200 KB (`agents.defaults.compaction.maxActiveTranscriptBytes`, about 25k tokens). Big histories (50k–95k tokens) were sent with every Gemini call and hit the per-minute limit when a reply used several tools. Anything that must be remembered long-term goes in the memory files (USER.md, MEMORY.md, schedule.md, memory/YYYY-MM-DD.md), not only in chat.

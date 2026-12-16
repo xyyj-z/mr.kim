@@ -184,6 +184,8 @@ def main():
     seen = load_seen()
     if mode != "--dry":
         seen = delivery.restore_undelivered(seen, SEEN_PATH, JOB_ALERT)
+    if not errors and mode != "--dry":
+        delivery.clear_failed(JOB_ALERT)
     new_alio = [j for j in alio if j["id"] not in seen]
     new_news = [n for n in news if n["id"] not in seen]
     if not new_alio and not new_news:
@@ -191,8 +193,10 @@ def main():
             print("NO_REPLY")
             # 인터넷이 끊겼을 때 오류 문구만 보내지 않는다. 실패로 끝내면 delivery-guard가
             # 15분 뒤 다시 실행한다 (11/13·11/17에 오류 문구만 간 일 때문에, 2026-11-19).
-            print("; ".join(errors), file=sys.stderr)
-            sys.exit(1)
+            # exit 1 하면 OpenClaw가 오류 원문을 디스코드에 올린다 (12/15 18:00). 실패 표시만 남기고 조용히 끝낸다.
+            if mode != "--dry":
+                delivery.mark_failed(JOB_ALERT)
+            return
         # 새 공고가 없는 날에도 알려준다 (영재 요청, 2026-11-19)
         today = datetime.datetime.now(KST).strftime("%m월 %d일")
         print(f"{MENTION} 🎩 {today}에는 새로 올라온 고졸 채용 공고가 없어요. "
@@ -203,7 +207,7 @@ def main():
     print(render(new_alio, new_news,
                  f"{MENTION} 🎩 {today} 새로 올라온 고졸 채용 공고가 있어요! (공기업 {len(new_alio)} · 금융 소식 {len(new_news)})"))
     for e in errors:
-        print(e, file=sys.stderr)  # 한쪽만 실패하면 공고는 보내고 오류 문구는 안 보낸다
+        pass  # 한쪽만 실패하면 공고는 보내고 오류 문구는 안 보낸다 (stderr도 디스코드에 갈 수 있어 안 씀)
     if mode != "--dry":
         save_seen(seen | {j["id"] for j in alio} | {n["id"] for n in news})
         delivery.mark_pending(SEEN_PATH, {j["id"] for j in new_alio} | {n["id"] for n in new_news})
