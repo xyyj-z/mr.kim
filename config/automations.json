@@ -1,5 +1,38 @@
 [
   {
+    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
+    "displayName": "오후 10:20 자습실 알림",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul"
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+      ],
+      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "toolsAllow": [
+        "*"
+      ],
+      "timeoutSeconds": 600
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "lastRunError": "command timed out",
+    "deliverySuppressionReason": "empty",
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "71defb0a-accf-466d-b57e-a66673ce6f55",
     "declarationKey": "memory-core:memory-dreaming-promotion",
     "name": "Memory Dreaming Promotion",
@@ -82,6 +115,7 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "deliverySuppressionReason": "silent",
     "effectiveAgentId": "main"
   },
   {
@@ -112,6 +146,10 @@
       "version": 1,
       "mode": "trusted"
     },
+    "lastRunError": "All models failed (3): google/gemini-3.5-flash-lite: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | google/gemini-3.1-flash-lite: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | google/gemini-3.5-flash: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | ENOTFOUND | Couldn't connect to the AI service. Check your connection, then try again. For details, open Settings → Logs in the Control UI or run `openclaw logs --follow`.",
+    "lastDeliveryError": "All models failed (3): google/gemini-3.5-flash-lite: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | google/gemini-3.1-flash-lite: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | google/gemini-3.5-flash: getaddrinfo ENOTFOUND generativelanguage.googleapis.com (timeout) | ENOTFOUND | Couldn't connect to the AI service. Check your connection, then try again. For details, open Settings → Logs in the Control UI or run `openclaw logs --follow`.",
+    "lastFailureNotificationDelivered": false,
+    "lastFailureNotificationDeliveryError": "fetch failed | getaddrinfo ENOTFOUND discord.com | ENOTFOUND | ENOTFOUND",
     "effectiveAgentId": "main"
   },
   {
@@ -136,37 +174,6 @@
       ],
       "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
       "timeoutSeconds": 180
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
-      ],
-      "timeoutSeconds": 600
     },
     "delivery": {
       "mode": "announce",
