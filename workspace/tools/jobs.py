@@ -25,7 +25,7 @@ import delivery  # noqa: E402
 KST = datetime.timezone(datetime.timedelta(hours=9))
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEN_PATH = os.path.join(WORKSPACE, "memory", "jobs_seen.json")
-JOB_ALERT = "28a71ccb-e6dd-4552-90cb-4b79c636ecb2"  # 이 스크립트를 돌리는 자동 작업
+JOB_ALERT = "00b22994-2ce4-4dc1-b732-97f5c7f6ad34"  # 이 스크립트를 돌리는 자동 작업
 MENTION = "<@1160584449222774914>"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
 MAX_CHARS = 1900  # 디스코드 메시지 한도(2000자) 안으로

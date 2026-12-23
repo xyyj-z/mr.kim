@@ -1,9 +1,7 @@
 [
   {
-    "id": "28a71ccb-e6dd-4552-90cb-4b79c636ecb2",
-    "displayName": "저녁 6시 고졸 채용 공고 알림",
+    "id": "00b22994-2ce4-4dc1-b732-97f5c7f6ad34",
     "name": "job-alert",
-    "description": "잡알리오(공기업 고졸) + 금융권 고졸 채용 뉴스 중 새 것만 알림. tools/jobs.py",
     "enabled": true,
     "schedule": {
       "kind": "cron",
@@ -17,9 +15,9 @@
       "kind": "command",
       "argv": [
         "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/jobs.py"
+        "/home/user/.openclaw/workspace/tools/jobs.py"
       ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "cwd": "/home/user/.openclaw/workspace",
       "timeoutSeconds": 180
     },
     "delivery": {
@@ -27,17 +25,19 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "cb63d0d9-fccd-447e-8b69-54827694af5d",
-    "displayName": "오후 10:20 자습실 알림",
-    "name": "study-room-reminder",
+    "id": "7fa9b320-51a8-4ff8-b264-3ba2213e28ab",
+    "name": "delivery-guard",
     "enabled": true,
     "schedule": {
       "kind": "cron",
-      "expr": "10 22 * * 1-4",
-      "tz": "Asia/Seoul"
+      "expr": "5,20,35,50 8-11,18-23 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
     },
     "sessionTarget": "isolated",
     "wakeMode": "now",
@@ -45,12 +45,38 @@
       "kind": "command",
       "argv": [
         "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/dorm_reminder.py"
+        "/home/user/.openclaw/workspace/tools/delivery_guard.py"
       ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "toolsAllow": [
-        "*"
+      "cwd": "/home/user/.openclaw/workspace",
+      "timeoutSeconds": 400
+    },
+    "delivery": {
+      "mode": "none",
+      "channel": "last"
+    },
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
+    "effectiveAgentId": "main"
+  },
+  {
+    "id": "bcdbc59d-8c65-4d71-82a1-0c4116f4dd19",
+    "name": "study-room-reminder",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "10 22 * * 1-4",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/user/.openclaw/workspace/tools/dorm_reminder.py"
       ],
+      "cwd": "/home/user/.openclaw/workspace",
       "timeoutSeconds": 600
     },
     "delivery": {
@@ -58,12 +84,12 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
-    "lastRunError": "command timed out",
-    "deliverySuppressionReason": "empty",
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "71defb0a-accf-466d-b57e-a66673ce6f55",
+    "id": "01f1fb56-f9d8-4278-87f3-c21210aff361",
     "declarationKey": "memory-core:memory-dreaming-promotion",
     "name": "Memory Dreaming Promotion",
     "description": "[managed-by=memory-core.short-term-promotion] Promote weighted short-term recalls into MEMORY.md (limit=10, minScore=0.750, minRecallCount=3, minUniqueQueries=3, recencyHalfLifeDays=14, maxAgeDays=30).",
@@ -89,16 +115,18 @@
       "version": 1,
       "mode": "trusted"
     },
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "7532499d-0f29-4a93-8274-594e17532c5f",
+    "id": "03a85296-946d-4470-b2d3-043720cb1bd6",
     "name": "todo-log-auto",
     "enabled": true,
     "schedule": {
       "kind": "cron",
       "expr": "0 4 * * *",
-      "tz": "Asia/Seoul"
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
     },
     "sessionTarget": "isolated",
     "wakeMode": "now",
@@ -106,26 +134,28 @@
       "kind": "command",
       "argv": [
         "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/todo_autolog.py"
+        "/home/user/.openclaw/workspace/tools/todo_autolog.py"
       ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "cwd": "/home/user/.openclaw/workspace",
       "timeoutSeconds": 600
     },
     "delivery": {
-      "mode": "announce",
+      "mode": "none",
       "channel": "last"
     },
-    "deliverySuppressionReason": "silent",
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "069d402c-fafc-42ce-82eb-026dbc6e71e6",
+    "id": "91964ef6-6dcd-41cd-9c1f-43b856c0621b",
     "name": "news-briefing",
     "enabled": true,
     "schedule": {
       "kind": "cron",
       "expr": "0 8 * * *",
-      "tz": "Asia/Seoul"
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
     },
     "sessionTarget": "isolated",
     "wakeMode": "now",
@@ -133,10 +163,10 @@
       "kind": "command",
       "argv": [
         "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/news.py",
+        "/home/user/.openclaw/workspace/tools/news.py",
         "--wait"
       ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
+      "cwd": "/home/user/.openclaw/workspace",
       "timeoutSeconds": 2400,
       "noOutputTimeoutSeconds": 2400
     },
@@ -145,10 +175,12 @@
       "channel": "discord",
       "to": "channel:1563761465314254948"
     },
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "3d816da0-de9f-4cf2-b715-99eb778d7554",
+    "id": "93e280a1-8f90-47e5-bba9-5486803e435e",
     "name": "아침 8시 할 일 체크",
     "enabled": true,
     "schedule": {
@@ -161,7 +193,7 @@
     "wakeMode": "now",
     "payload": {
       "kind": "agentTurn",
-      "message": "지금은 아침 8시야. 먼저 exec로 이것 하나만 실행해: require('child_process').execSync('python3 /Users/jjoyeongjae/.openclaw/workspace/tools/dday.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/ncs.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/coding.py; python3 /Users/jjoyeongjae/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 어제 날짜의 memory/YYYY-MM-DD.md를 읽어. 그다음 아래 틀 그대로 영재에게 보내. 대괄호 부분만 채우고, 번호나 괄호 숫자는 붙이지 마. 맨 앞의 멘션 <@1160584449222774914>은 꼭 그대로 한 번만 써(두 번 쓰거나 빼먹지 마):\n\n<@1160584449222774914> 좋은 아침이야, 영재! 🎩\n\n📌 **[dday.py 출력 줄 그대로, 예: SQLD 시험 D-17]**\n📖 오늘 NCS: **[ncs.py 출력에서 영역 이름만, 수리능력 또는 의사소통]**\n💻 오늘 코테: **[coding.py 출력에서 언어와 문제 수만, 예: Python 5문제]**\n\n🗓️ 일정: [schedule.md에 오늘 일정이 있으면 굵게, 7일 안의 일정은 짧게. 없으면 '오늘은 일정 없음']\n\n🏫 오늘 시간표\n[school.py 출력의 모든 교시를 '- N교시 과목' 형식으로]\n\n✅ 체크: [어제 메모리 파일에서 [ ]로 남은(못 끝낸) 할 일만 짧게. 하나도 없으면 이 줄 전체를 빼]\n\n[영재에게 오늘 계획을 묻는 질문 한 문장. 예: 오늘 하루는 어떤 계획으로 시작할 거야?]\n\n규칙: 대괄호 [] 안의 설명은 채울 내용에 대한 안내야. 설명 문장 자체를 그대로 쓰지 마(11/15에 '한 문장으로 물어볼게!'라고 그대로 써 버린 적 있음). school.py 출력에 '수업 없는 날'이 있으면(주말·공휴일·휴업일) '🏫 오늘 시간표' 제목과 교시 줄을 통째로 빼고 그 자리에 아무것도 쓰지 마. D-day 숫자, NCS 영역, 코테 언어는 절대 직접 계산하거나 추측하지 말고 스크립트 출력만 써. 스크립트가 에러를 내면 에러가 났다고 솔직히 말해. 체크 줄에는 어제 메모리 파일의 [ ] 항목만 쓰고, 이미 끝난 일([x])이나 다른 파일에 적힌 과제는 넣지 마. 급식은 넣지 마. 한국어로 짧고 친근하게.",
+      "message": "지금은 아침 8시야. 먼저 exec로 이것 하나만 실행해: require('child_process').execSync('python3 /home/user/.openclaw/workspace/tools/dday.py; python3 /home/user/.openclaw/workspace/tools/ncs.py; python3 /home/user/.openclaw/workspace/tools/coding.py; python3 /home/user/.openclaw/workspace/tools/school.py timetable today', {encoding:'utf8'}). 그리고 워크스페이스의 schedule.md와 어제 날짜의 memory/YYYY-MM-DD.md를 읽어. 그다음 아래 틀 그대로 영재에게 보내. 대괄호 부분만 채우고, 번호나 괄호 숫자는 붙이지 마. 맨 앞의 멘션 <@1160584449222774914>은 꼭 그대로 한 번만 써(두 번 쓰거나 빼먹지 마):\n\n<@1160584449222774914> 좋은 아침이야, 영재! 🎩\n\n📌 **[dday.py 출력 줄 그대로, 예: SQLD 시험 D-17]**\n📖 오늘 NCS: **[ncs.py 출력에서 영역 이름만, 수리능력 또는 의사소통]**\n💻 오늘 코테: **[coding.py 출력에서 언어와 문제 수만, 예: Python 5문제]**\n\n🗓️ 일정: [schedule.md에 오늘 일정이 있으면 굵게, 7일 안의 일정은 짧게. 없으면 '오늘은 일정 없음']\n\n🏫 오늘 시간표\n[school.py 출력의 모든 교시를 '- N교시 과목' 형식으로]\n\n✅ 체크: [어제 메모리 파일에서 [ ]로 남은(못 끝낸) 할 일만 짧게. 하나도 없으면 이 줄 전체를 빼]\n\n[영재에게 오늘 계획을 묻는 질문 한 문장. 예: 오늘 하루는 어떤 계획으로 시작할 거야?]\n\n규칙: 대괄호 [] 안의 설명은 채울 내용에 대한 안내야. 설명 문장 자체를 그대로 쓰지 마(11/15에 '한 문장으로 물어볼게!'라고 그대로 써 버린 적 있음). school.py 출력에 '수업 없는 날'이 있으면(주말·공휴일·휴업일) '🏫 오늘 시간표' 제목과 교시 줄을 통째로 빼고 그 자리에 아무것도 쓰지 마. D-day 숫자, NCS 영역, 코테 언어는 절대 직접 계산하거나 추측하지 말고 스크립트 출력만 써. 스크립트가 에러를 내면 에러가 났다고 솔직히 말해. 체크 줄에는 어제 메모리 파일의 [ ] 항목만 쓰고, 이미 끝난 일([x])이나 다른 파일에 적힌 과제는 넣지 마. 급식은 넣지 마. 한국어로 짧고 친근하게.",
       "toolsAllow": [
         "*"
       ]
@@ -175,53 +207,34 @@
       "version": 1,
       "mode": "trusted"
     },
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
   {
-    "id": "08354132-1935-49dc-8797-a93f092f4c58",
-    "name": "delivery-guard",
-    "enabled": false,
-    "schedule": {
-      "kind": "cron",
-      "expr": "5,20,35,50 8-11,18-23 * * *",
-      "tz": "Asia/Seoul"
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/Users/jjoyeongjae/.openclaw/workspace/tools/delivery_guard.py"
-      ],
-      "cwd": "/Users/jjoyeongjae/.openclaw/workspace",
-      "timeoutSeconds": 400
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "last"
-    },
-    "lastRunError": "command timed out",
-    "deliverySuppressionReason": "empty",
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "45b227dc-208e-4cc7-9c09-34c43cd2a06b",
-    "declarationKey": "heartbeat:main",
-    "displayName": "Heartbeat (main)",
+    "id": "30659048-d108-4ea9-838e-aebb3471a068",
     "agentId": "main",
-    "name": "heartbeat-main",
+    "name": "Proactive check (main)",
     "enabled": false,
     "schedule": {
       "kind": "every",
       "everyMs": 1800000,
-      "anchorMs": 1732090
+      "anchorMs": 1798012420056
     },
-    "sessionTarget": "main",
-    "wakeMode": "next-heartbeat",
+    "sessionTarget": "session:agent:main:main",
+    "sessionKey": "agent:main:main",
+    "wakeMode": "now",
+    "idleOnly": true,
     "payload": {
-      "kind": "heartbeat"
+      "kind": "agentTurn",
+      "message": "Review your automation scratch checklist and relevant session context. Do not infer or repeat old tasks from prior conversations. Take useful action only when needed. Use NO_REPLY when there is nothing to tell the user.",
+      "skipIfScratchEmpty": true
     },
+    "delivery": {
+      "mode": "announce",
+      "target": "owner"
+    },
+    "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   }
 ]

@@ -64,7 +64,7 @@ def already_posted(day):
 
 def main():
     if "--dry" not in sys.argv:
-        delivery.clear_failed("7532499d-0f29-4a93-8274-594e17532c5f")  # 실패 표시는 이번 실행이 실패할 때만 다시 생긴다
+        delivery.clear_failed("03a85296-946d-4470-b2d3-043720cb1bd6")  # 실패 표시는 이번 실행이 실패할 때만 다시 생긴다
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     dry = "--dry" in sys.argv
     now = datetime.datetime.now(KST)
@@ -89,7 +89,7 @@ def main():
     ok = discord_once.send_once(TODO_LOG, text, since)
     print("NO_REPLY")
     if not ok:
-        delivery.mark_failed("7532499d-0f29-4a93-8274-594e17532c5f")  # exit 1 대신: 오류 원문이 디스코드에 안 가게
+        delivery.mark_failed("03a85296-946d-4470-b2d3-043720cb1bd6")  # exit 1 대신: 오류 원문이 디스코드에 안 가게
         return
 
 

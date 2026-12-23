@@ -1,46 +1,7 @@
 {
-  "wizard": {
-    "securityAcknowledgedAt": "2026-10-24T15:00:20.596Z",
-    "accessMode": "full",
-    "lastRunAt": "2026-11-02T04:26:11.270Z",
-    "lastRunVersion": "2026.10.7",
-    "lastRunCommand": "doctor",
-    "lastRunMode": "local"
-  },
-  "plugins": {
-    "entries": {
-      "anthropic": {
-        "config": {
-          "sessionCatalog": {
-            "enabled": false
-          }
-        }
-      },
-      "codex": {
-        "config": {
-          "sessionCatalog": {
-            "enabled": false
-          }
-        }
-      },
-      "google": {
-        "enabled": true
-      },
-      "discord": {
-        "enabled": true
-      }
-    }
-  },
-  "meta": {
-    "migrations": {
-      "modelPolicyAllowlist": true,
-      "utilityModelSeparation": true
-    },
-    "lastTouchedVersion": "2026.10.7"
-  },
   "agents": {
     "defaults": {
-      "workspace": "/Users/jjoyeongjae/.openclaw/workspace",
+      "workspace": "/home/user/.openclaw/workspace",
       "model": {
         "primary": "google/gemini-3.5-flash-lite",
         "fallbacks": [
@@ -53,10 +14,6 @@
         "google/gemini-3.1-flash-lite": {},
         "google/gemini-3.5-flash": {}
       },
-      "heartbeat": {
-        "target": "none",
-        "every": "0m"
-      },
       "compaction": {
         "maxActiveTranscriptBytes": 200000
       }
@@ -64,8 +21,8 @@
     "entries": {
       "main": {
         "name": "main",
-        "workspace": "/Users/jjoyeongjae/.openclaw/workspace",
-        "agentDir": "/Users/jjoyeongjae/.openclaw/agents/main/agent",
+        "workspace": "/home/user/.openclaw/workspace",
+        "agentDir": "/home/user/.openclaw/agents/main/agent",
         "identity": {
           "name": "main"
         },
@@ -83,14 +40,46 @@
       }
     }
   },
+  "plugins": {
+    "entries": {
+      "anthropic": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "codex": {
+        "config": {
+          "sessionCatalog": {
+            "enabled": false
+          }
+        }
+      },
+      "discord": {
+        "enabled": true
+      },
+      "google": {
+        "enabled": true
+      }
+    }
+  },
+  "meta": {
+    "migrations": {
+      "modelPolicyAllowlist": true,
+      "skillWorkshopPlugin": true,
+      "skillLibraryToolSplit": true
+    },
+    "lastTouchedVersion": "2026.12.18"
+  },
   "gateway": {
     "mode": "local",
-    "port": 18789,
-    "bind": "loopback",
     "auth": {
       "mode": "token",
       "token": "<REDACTED>"
     },
+    "port": 18789,
+    "bind": "loopback",
     "tailscale": {
       "mode": "off"
     }
@@ -98,8 +87,11 @@
   "tools": {
     "profile": "full"
   },
-  "auth": {
-    "profiles": {}
+  "wizard": {
+    "lastRunAt": "2026-12-23T07:53:40.125Z",
+    "lastRunVersion": "2026.12.18",
+    "lastRunCommand": "onboard",
+    "lastRunMode": "local"
   },
   "channels": {
     "discord": {

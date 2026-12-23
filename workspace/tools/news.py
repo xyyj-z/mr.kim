@@ -33,8 +33,8 @@ LOOKBACK_DAYS = 3
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MENTION = "<@1160584449222774914>"
 OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
-BRIEFING_JOB = "3d816da0-de9f-4cf2-b715-99eb778d7554"  # 아침 8시 할 일 체크
-NEWS_JOB = "069d402c-fafc-42ce-82eb-026dbc6e71e6"  # 이 스크립트를 돌리는 자동 작업
+BRIEFING_JOB = "93e280a1-8f90-47e5-bba9-5486803e435e"  # 아침 8시 할 일 체크
+NEWS_JOB = "91964ef6-6dcd-41cd-9c1f-43b856c0621b"  # 이 스크립트를 돌리는 자동 작업
 WAIT_LIMIT_S = 30 * 60
 SEEN_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "memory", "news_seen.json")
