@@ -57,6 +57,8 @@ backup.sh               이 백업을 만드는 스크립트
 
 ## 새 컴퓨터에서 복원하기
 
+> **윈도우 WSL(Ubuntu)이면** 저장소를 `~/.openclaw-backup` 에 clone 한 뒤 `bash ~/.openclaw-backup/restore_wsl.sh` 하나로 아래 과정을 대신할 수 있습니다. 먼저 옛 컴퓨터의 김비서를 끄세요.
+
 ### 1. 준비물
 - Node.js (LTS)
 - 이 저장소에 접근 가능한 GitHub 계정
