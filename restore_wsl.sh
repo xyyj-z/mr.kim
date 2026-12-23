@@ -59,6 +59,7 @@ for key in ("agents", "channels", "tools", "skills"):
     if key in old:
         new[key] = old[key]
 new["agents"]["defaults"]["workspace"] = state + "/workspace"
+new["agents"]["defaults"].pop("heartbeat", None)  # 2026.12부터 없어진 설정. 새 설치는 하트비트가 기본으로 꺼져 있음
 new["agents"]["entries"]["main"]["workspace"] = state + "/workspace"
 new.setdefault("plugins", {}).setdefault("entries", {}).update(old["plugins"]["entries"])
 fd = os.open(dst + ".tmp", os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
