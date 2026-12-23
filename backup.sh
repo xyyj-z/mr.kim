@@ -1,6 +1,6 @@
 #!/bin/bash
 # 김비서(OpenClaw) 자동 백업: ~/.openclaw 의 필요한 부분을 이 저장소로 복사하고 GitHub에 push 한다.
-# launchd(~/Library/LaunchAgents/com.xyyj.mrkim-backup.plist)가 매일 23:00에 실행한다.
+# 윈도우 WSL에서는 cron이 매일 23:00에 실행한다 (예전 맥에서는 launchd).
 set -euo pipefail
 
 SRC="$HOME/.openclaw"
@@ -73,6 +73,12 @@ else
 fi
 # 이전에 push 실패한 커밋이 있으면 이번에 같이 올라감
 if [ -n "$(git rev-list origin/main..main 2>/dev/null || echo first)" ]; then
+  # 다른 곳에서 올린 커밋(CLAUDE.md 등)이 있으면 먼저 받는다. 안 받으면 push가 거절됨
+  if ! git pull -q --rebase origin main; then
+    git rebase --abort 2>/dev/null || true
+    echo "GitHub 내용을 받지 못함 — push 안 함 (커밋은 남아 있음)"
+    exit 1
+  fi
   git push -q -u origin main
   echo "push 완료"
 fi
