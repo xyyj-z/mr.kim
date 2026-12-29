@@ -2,6 +2,7 @@
 """고졸 채용 공고 알리미 — 공기업(잡알리오) + 금융권(뉴스).
 
 - 잡알리오(job.alio.go.kr): 공공기관 공고 중 학력 '고졸' 지원 가능 공고 (기간제 등 단순 비정규직은 제외)
+- 공고마다 직무(🗂️ 사무 / 💻 전산 / 그 외)를 잡알리오 상세 페이지에서 읽어 표시 (2026-12-29, 영재 요청)
 - 구글 뉴스: 은행·금융권 고졸/특성화고/마이스터고 채용 기사 (시중은행은 잡알리오에 안 올라옴)
 
 사용법:
@@ -18,9 +19,11 @@ import sys
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
+from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import delivery  # noqa: E402
+import discord_once  # noqa: E402
 
 KST = datetime.timezone(datetime.timedelta(hours=9))
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -92,6 +95,39 @@ def alio_jobs():
     return jobs
 
 
+def detail_cell(page, name):
+    """상세 페이지 표에서 name 칸의 값들을 쉼표로 나눠 돌려준다."""
+    m = re.search(r"<th[^>]*>\s*" + re.escape(name) + r"\s*</th>\s*<td[^>]*>(.*?)</td>", page, re.S)
+    return [x.strip() for x in clean(m.group(1)).split(",") if x.strip()] if m else []
+
+
+def job_field(page):
+    """'표준직무(NCS)'와 '근무분야' 칸으로 직무를 정한다. 못 찾으면 빈 문자열."""
+    ncs, field = detail_cell(page, "표준직무(NCS)"), detail_cell(page, "근무분야")
+    out = []
+    if "경영.회계.사무" in ncs or any(re.search(r"사무|행정", f) for f in field):
+        out.append("🗂️ 사무")
+    if "정보통신" in ncs or any("전산" in f for f in field):
+        out.append("💻 전산")
+    other = [n.replace(".", "·") for n in ncs if n not in ("경영.회계.사무", "정보통신")]
+    if not ncs and not out:
+        other = field
+    if other:
+        out.append("그 외 " + ", ".join(other[:3]) + (f" 등 {len(other)}개" if len(other) > 3 else ""))
+    return " / ".join(out)
+
+
+def add_fields(alio):
+    """보여 줄 공고에만 직무를 붙인다. 조회에 실패해도 공고 알림은 그대로 나간다."""
+    def one(j):
+        try:
+            j["field"] = job_field(fetch(j["url"]))
+        except Exception:
+            j["field"] = ""
+    with ThreadPoolExecutor(4) as ex:
+        list(ex.map(one, alio[:20]))  # 메시지 길이 때문에 어차피 20건은 다 못 보여 준다
+
+
 def news_jobs():
     """은행·금융권 고졸 채용 뉴스. 같은 소식(첫 단어 = 보통 기관명, 같은 달)은 하나만."""
     items = {}
@@ -129,6 +165,19 @@ def save_seen(seen):
         json.dump(sorted(seen), f, ensure_ascii=False, indent=0)
 
 
+def alerted_today():
+    """오늘 공고 알림이 이미 올라갔으면 True. 밀린 실행과 delivery-guard의 재실행이 겹쳐
+    '새 공고 없음'이 두 번 간 일이 있다 (2026-12-29). 확인에 실패하면 False (안 보내는 것보다 낫다)."""
+    now = datetime.datetime.now(KST)
+    # 18시 전 실행은 전날 밀린 알림이라, 그것 때문에 18시 알림을 건너뛰지는 않는다
+    since = now.replace(hour=18 if now.hour >= 18 else 0, minute=0, second=0, microsecond=0)
+    try:
+        return any(m["ts"] >= since and "새로 올라온 고졸 채용 공고가" in m["content"]
+                   for m in discord_once.recent_bot_messages(discord_once.ASSISTANT))
+    except Exception:
+        return False
+
+
 def kind_rank(kind):
     """정규직 → 무기계약직 → 청년인턴 → 그 외 순서."""
     for i, k in enumerate(["정규직", "무기계약직", "청년인턴"]):
@@ -138,6 +187,7 @@ def kind_rank(kind):
 
 
 def render(alio, news, header):
+    add_fields(alio)
     lines = [header]
     if alio:
         alio = sorted(alio, key=lambda j: (not j["finance"], kind_rank(j["kind"])))
@@ -145,12 +195,13 @@ def render(alio, news, header):
         for j in alio:
             star = "💰 " if j["finance"] else ""
             lines.append(f"• {star}**{j['org']}** — {j['title']}\n"
+                         f"  직무: {j.get('field') or '공고문에서 확인'}\n"
                          f"  {j['kind']} · {j['place']} · 마감 {j['due']}\n  <{j['url']}>")
     if news:
         lines.append("\n**🏦 금융권 소식 (뉴스)**")
         for n in news:
             lines.append(f"• {n['title']} ({n['date']})\n  <{n['url']}>")
-    lines.append("\n_💰 = 금융 공기업 · 지원 자격(고졸 전형인지)은 공고문에서 꼭 확인!_")
+    lines.append("\n_💰 = 금융 공기업 · 직무별 지원 자격(고졸 가능한지)은 공고문에서 꼭 확인!_")
 
     out, used = [], 0
     for i, line in enumerate(lines):
@@ -196,6 +247,9 @@ def main():
             # exit 1 하면 OpenClaw가 오류 원문을 디스코드에 올린다 (12/15 18:00). 실패 표시만 남기고 조용히 끝낸다.
             if mode != "--dry":
                 delivery.mark_failed(JOB_ALERT)
+            return
+        if mode != "--dry" and alerted_today():
+            print("NO_REPLY")
             return
         # 새 공고가 없는 날에도 알려준다 (영재 요청, 2026-11-19)
         today = datetime.datetime.now(KST).strftime("%m월 %d일")

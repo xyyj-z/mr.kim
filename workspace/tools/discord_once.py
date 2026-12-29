@@ -62,8 +62,9 @@ def already_posted(target, text, since):
     return any(core(m["content"]) == want and m["ts"] >= since for m in recent_bot_messages(target))
 
 
-def send_once(target, text, since, attempts=4):
-    """since 이후에 같은 메시지가 없을 때만 보낸다. 올라간 게 확인되면 True."""
+def send_once(target, text, since, attempts=4, until=None):
+    """since 이후에 같은 메시지가 없을 때만 보낸다. 올라간 게 확인되면 True.
+    until을 주면 그 시각부터는 (다시 보내기 포함) 보내지 않는다."""
     for i in range(attempts):
         try:
             if already_posted(target, text, since):
@@ -71,6 +72,8 @@ def send_once(target, text, since, attempts=4):
         except Exception:
             pass  # 읽기 실패: 다음 시도에서 다시 확인
         else:
+            if until and datetime.datetime.now(KST) >= until:
+                return False
             try:
                 _oc("message", "send", "--channel", "discord", "-t", target, "-m", text, timeout=40)
             except Exception:

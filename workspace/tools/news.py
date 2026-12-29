@@ -13,6 +13,8 @@
 
 08:00에는 브리핑과 뉴스가 같이 시작하는데, 영재는 뉴스가 브리핑 뒤에 오길 원한다 (2026-11-05).
 --wait는 브리핑 자동 작업의 오늘 실행이 끝날 때까지 20초마다 확인하고, 30분이 지나면 그냥 보낸다.
+노트북이 자다 깨서 늦게 실행됐을 때는 2분만 기다린다 (2026-12-29). OpenClaw는 밀린 작업이 많으면 5개를 먼저
+돌리고 나머지는 그게 다 끝난 뒤에 돌린다. 뉴스가 먼저, 브리핑이 나중 묶음이면 서로 기다리느라 공고까지 20분 늦었다.
 """
 import datetime
 import html
@@ -36,6 +38,7 @@ OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
 BRIEFING_JOB = "93e280a1-8f90-47e5-bba9-5486803e435e"  # 아침 8시 할 일 체크
 NEWS_JOB = "91964ef6-6dcd-41cd-9c1f-43b856c0621b"  # 이 스크립트를 돌리는 자동 작업
 WAIT_LIMIT_S = 30 * 60
+LATE_WAIT_LIMIT_S = 2 * 60  # 08:10 이후에 시작했을 때 (밀린 실행)
 SEEN_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                          "memory", "news_seen.json")
 
@@ -91,7 +94,9 @@ def briefing_done_today():
 
 
 def wait_for_briefing():
-    deadline = time.time() + WAIT_LIMIT_S
+    now = datetime.datetime.now(KST)
+    on_time = datetime.time(8, 0) <= now.time() < datetime.time(8, 10)
+    deadline = time.time() + (WAIT_LIMIT_S if on_time else LATE_WAIT_LIMIT_S)
     while time.time() < deadline:
         try:
             if briefing_done_today():

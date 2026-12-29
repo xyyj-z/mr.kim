@@ -1,0 +1,5 @@
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L2] User: 오늘 저녁 뭐야?
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L18] Assistant: 오늘 저녁 급식 메뉴야! **[석식]** 참치마요밥, 전복미역국, 시금치나물, 뿌링소떡, 배추김치, 비요뜨
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L21] Assistant: 왜 부르셨어요, 영재님! 오늘 할 일이나 궁금한 거 있으면 편하게 말씀해 주세요. 🎩✨
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L22] Assistant: <@1160584449222774914> 🎩 12월 23일에는 새로 올라온 고졸 채용 공고가 없어요. (지금 진행 중인 공고 6건, 보고 싶으면 '채용 공고 보여줘'라고 말해 줘)
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L23] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩

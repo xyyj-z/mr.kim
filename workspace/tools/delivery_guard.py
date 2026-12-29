@@ -18,6 +18,8 @@
     보낼 게 없어서(NO_REPLY: 새 기사·공고 없음, 공휴일) 일부러 안 보냄
   - 지금 실행 중이면 → 다음 확인 때 다시 봄
   - 오늘 실행이 아예 없으면 → 맥북이 방금 깨서 스케줄러가 곧 돌릴 수 있으니 3분 뒤 다시 확인
+  - 노트북이 막 깨서 스케줄러가 곧 돌리려고 줄 세워 둔 작업이면 → 건드리지 않고 다음 확인 때 다시 봄
+    (이 스크립트가 기다리는 동안 그 작업도 기다려서, 재실행과 겹쳐 두 번 갔다. 2026-12-29)
   - 실패만 있으면 → 다시 실행 (작업마다 하루 최대 3번)
 뉴스·채용 공고는 전송에 실패한 항목을 다음 실행 때 다시 보낸다 (tools/delivery.py).
 항상 NO_REPLY를 출력한다. 다시 실행된 작업이 원래 메시지를 보낸다.
@@ -39,6 +41,7 @@ OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_RETRIES_PER_DAY = 3
 GRACE_MIN = 10
+PENDING_MIN = 10  # 줄 세워진 작업을 이만큼은 스케줄러에 맡긴다
 LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "memory", "delivery_guard.json")
 ENV = dict(os.environ, PATH="/usr/local/bin:/opt/homebrew/bin:/usr/bin:/bin:" + os.environ.get("PATH", ""))
@@ -70,7 +73,7 @@ def run_ok(r):
 
 
 def status(job_id, since_ms):
-    """'ok' | 'running' | 'failed' | 'none'"""
+    """'ok' | 'running' | 'pending' | 'failed' | 'none'"""
     runs = oc_json("cron", "runs", job_id, "--limit", "10", "--json")
     runs = [r for r in (runs.get("runs") or runs.get("entries") or []) if r.get("runAtMs", 0) >= since_ms]
     import delivery
@@ -81,7 +84,12 @@ def status(job_id, since_ms):
     job = oc_json("cron", "get", job_id, "--json")
     if isinstance((job.get("state") or {}).get("runningAtMs"), (int, float)):
         return "running"
-    return "failed" if runs else "none"
+    if runs:
+        return "failed"
+    next_ms, now_ms = (job.get("state") or {}).get("nextRunAtMs"), time.time() * 1000
+    if isinstance(next_ms, (int, float)) and now_ms - PENDING_MIN * 60000 < next_ms < now_ms + 60000:
+        return "pending"
+    return "none"
 
 
 def due_jobs(now):
