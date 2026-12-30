@@ -29,6 +29,36 @@
     "effectiveAgentId": "main"
   },
   {
+    "id": "00b22994-2ce4-4dc1-b732-97f5c7f6ad34",
+    "name": "job-alert",
+    "enabled": true,
+    "schedule": {
+      "kind": "cron",
+      "expr": "0 18 * * *",
+      "tz": "Asia/Seoul",
+      "staggerMs": 0
+    },
+    "sessionTarget": "isolated",
+    "wakeMode": "now",
+    "payload": {
+      "kind": "command",
+      "argv": [
+        "/usr/bin/python3",
+        "/home/user/.openclaw/workspace/tools/jobs.py"
+      ],
+      "cwd": "/home/user/.openclaw/workspace",
+      "timeoutSeconds": 180
+    },
+    "delivery": {
+      "mode": "announce",
+      "channel": "discord",
+      "to": "channel:1563761465314254948"
+    },
+    "ownerProfileId": "gateway-owner",
+    "reauthorizationRequired": false,
+    "effectiveAgentId": "main"
+  },
+  {
     "id": "bcdbc59d-8c65-4d71-82a1-0c4116f4dd19",
     "name": "study-room-reminder",
     "enabled": true,
@@ -184,36 +214,6 @@
       "end": "12:00",
       "timezone": "Asia/Seoul"
     },
-    "reauthorizationRequired": false,
-    "effectiveAgentId": "main"
-  },
-  {
-    "id": "00b22994-2ce4-4dc1-b732-97f5c7f6ad34",
-    "name": "job-alert",
-    "enabled": true,
-    "schedule": {
-      "kind": "cron",
-      "expr": "0 18 * * *",
-      "tz": "Asia/Seoul",
-      "staggerMs": 0
-    },
-    "sessionTarget": "isolated",
-    "wakeMode": "now",
-    "payload": {
-      "kind": "command",
-      "argv": [
-        "/usr/bin/python3",
-        "/home/user/.openclaw/workspace/tools/jobs.py"
-      ],
-      "cwd": "/home/user/.openclaw/workspace",
-      "timeoutSeconds": 180
-    },
-    "delivery": {
-      "mode": "announce",
-      "channel": "discord",
-      "to": "channel:1563761465314254948"
-    },
-    "ownerProfileId": "gateway-owner",
     "reauthorizationRequired": false,
     "effectiveAgentId": "main"
   },
