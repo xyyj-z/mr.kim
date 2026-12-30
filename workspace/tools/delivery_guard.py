@@ -21,6 +21,8 @@
   - 노트북이 막 깨서 스케줄러가 곧 돌리려고 줄 세워 둔 작업이면 → 건드리지 않고 다음 확인 때 다시 봄
     (이 스크립트가 기다리는 동안 그 작업도 기다려서, 재실행과 겹쳐 두 번 갔다. 2026-12-29)
   - 실패만 있으면 → 다시 실행 (작업마다 하루 최대 3번)
+  - 사이트 조회 실패(fetch_failed.json)면 → 그날 될 때까지 다시 실행. 공고는 3번 넘게 안 되면 한 번 알린다
+    (2026-12-30에 3번 만에 포기하고 아무 말도 안 해서 바꿨다)
 뉴스·채용 공고는 전송에 실패한 항목을 다음 실행 때 다시 보낸다 (tools/delivery.py).
 항상 NO_REPLY를 출력한다. 다시 실행된 작업이 원래 메시지를 보낸다.
 매번 마지막에 #assistant에서 10분 안에 똑같이 두 번 이상 올라간 김비서 메시지를 찾아 첫 번째만 남기고
@@ -41,6 +43,9 @@ OPENCLAW = os.path.expanduser("~/.npm-global/bin/openclaw")
 KST = datetime.timezone(datetime.timedelta(hours=9))
 MAX_RETRIES_PER_DAY = 3
 GRACE_MIN = 10
+MAX_FETCH_RETRIES = 30  # 사이트 조회 실패는 아무것도 안 보낸 것이라, 그날 될 때까지 다시 해도 된다
+JOB_ALERT = "00b22994-2ce4-4dc1-b732-97f5c7f6ad34"
+FETCH_NOTICE = "채용 공고 사이트가 응답하지 않아서 오늘 공고를 아직 확인하지 못했어요. 될 때까지 계속 다시 해 볼게요. 🎩"
 PENDING_MIN = 10  # 줄 세워진 작업을 이만큼은 스케줄러에 맡긴다
 LOG_PATH = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
                         "memory", "delivery_guard.json")
@@ -73,11 +78,12 @@ def run_ok(r):
 
 
 def status(job_id, since_ms):
-    """'ok' | 'running' | 'pending' | 'failed' | 'none'"""
+    """'ok' | 'running' | 'pending' | 'failed' | 'fetch-failed' | 'none'"""
     runs = oc_json("cron", "runs", job_id, "--limit", "10", "--json")
     runs = [r for r in (runs.get("runs") or runs.get("entries") or []) if r.get("runAtMs", 0) >= since_ms]
     import delivery
-    if delivery.failed_since(job_id, since_ms):
+    fetch_failed = delivery.failed_since(job_id, since_ms)
+    if fetch_failed:
         pass  # 스크립트가 가져오기 실패를 표시함 → 성공으로 보지 않는다
     elif any(run_ok(r) for r in runs):
         return "ok"
@@ -85,7 +91,7 @@ def status(job_id, since_ms):
     if isinstance((job.get("state") or {}).get("runningAtMs"), (int, float)):
         return "running"
     if runs:
-        return "failed"
+        return "fetch-failed" if fetch_failed else "failed"
     next_ms, now_ms = (job.get("state") or {}).get("nextRunAtMs"), time.time() * 1000
     if isinstance(next_ms, (int, float)) and now_ms - PENDING_MIN * 60000 < next_ms < now_ms + 60000:
         return "pending"
@@ -130,7 +136,14 @@ def main():
     report = []
     for name, job_id, since in jobs:
         tries = day_log.get(job_id, 0)
-        action = "rerun" if states[job_id] in ("none", "failed") and tries < MAX_RETRIES_PER_DAY else "skip"
+        limit = MAX_FETCH_RETRIES if states[job_id] == "fetch-failed" else MAX_RETRIES_PER_DAY
+        action = "rerun" if states[job_id] in ("none", "failed", "fetch-failed") and tries < limit else "skip"
+        if states[job_id] == "fetch-failed" and job_id == JOB_ALERT and tries >= MAX_RETRIES_PER_DAY and not dry:
+            try:  # send_once가 오늘 이미 보냈는지 확인하므로 한 번만 간다
+                discord_once.send_once(discord_once.ASSISTANT, FETCH_NOTICE,
+                                       datetime.datetime.fromtimestamp(since / 1000, KST))
+            except Exception:
+                pass
         if action == "rerun" and not dry:
             subprocess.run([OPENCLAW, "cron", "run", job_id], capture_output=True, text=True, timeout=90, env=ENV)
             day_log[job_id] = tries + 1

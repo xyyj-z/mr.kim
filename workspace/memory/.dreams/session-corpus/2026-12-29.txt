@@ -1,0 +1,29 @@
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L33] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L34] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L35] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L36] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L37] Assistant: <@1160584449222774914> 🎩 12월 29일에는 새로 올라온 고졸 채용 공고가 없어요. (지금 진행 중인 공고 6건, 보고 싶으면 '채용 공고 보여줘'라고 말해 줘)
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L38] Assistant: <@1160584449222774914> 🎩 12월 29일에는 새로 올라온 고졸 채용 공고가 없어요. (지금 진행 중인 공고 6건, 보고 싶으면 '채용 공고 보여줘'라고 말해 줘)
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L39] User: 오늘 저녁 뭐야
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L45] Assistant: 오늘 저녁 급식 메뉴야! **[석식]** 친환경백미밥, 한우소머리국밥, 옥수수계란찜, 죽순우렁살초무침(자율), 배추김치, 미니글레이즈도넛
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L46] Assistant: <@1160584449222774914> 📰 새 취업뉴스 6개 🗓️ **12/29** - AI교육 수료 청년 채용기업 1인당 月 최대 235만원 지원 (헤럴드경제) <https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsDtl.do?newsId=02100701.20261229112455001&rprsArtcYn=N> - GTX 서울역 3D 지도 만든 청년들…서울시, AI 공간정보 인재 28명 모집 (머니투데이) <https://www.
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L46] Assistant: <https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsDtl.do?newsId=04102008.20261229083213001&rprsArtcYn=N> - 일자리 찾아 세종으로…청년 6920명 전입 (충청일보) <https://www.work24.go.kr/wk/r/g/1110/retrieveEmpNewsDtl.do?newsId=01400601.20261229082846001&rprsArtcYn=N>
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L47] Assistant: <@1160584449222774914> <@1160584449222774914> 좋은 아침이야, 영재! 🎩 📌 **D-day 일정 없음** 📖 오늘 NCS: **의사소통** 💻 오늘 코테: **Python 5문제** 🗓️ 일정: 오늘은 일정 없음 🏫 오늘 시간표 - 1교시 아이디어페스티벌 발표일 - 2교시 아이디어페스티벌 발표일 - 3교시 아이디어페스티벌 발표일 - 4교시 아이디어페스티벌 발표일 - 5교시 아이디어페스티벌 발표일 - 6교시 아이디어페스티벌 발표일 -
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L48] User: 샤프심 hb랑 b 중에서 뭐가 더 굵어?
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L50] Assistant: **B**가 더 진하고 굵게 써져! - **HB**: Hard와 Black의 중간으로 적당히 단단하고 깔끔한 기본 타입 - **B**: Black의 비중이 더 커서 심이 무르고, 더 진하고 굵게 그려짐 필기할 때 부드럽고 진한 느낌을 좋아하면 B를 쓰면 돼. ✏️
+[main/sessions/main/5adb2ce7-1a34-45dc-b5da-50476f2d21fc#L51] Assistant: <@1160584449222774914> 자습실 갈 시간이에요! 얼른 자습실로 이동하세요. 🎩
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L9] Assistant: I am running the morning briefing scripts and checking the schedule and yesterday's memory.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L12] Assistant: I am running the commands via bash using the exec tool.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L15] Assistant: I am searching the catalog for tools to run commands or read files.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L18] Assistant: I am checking the description of the exec tool.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L21] Assistant: I am running the python scripts and reading the files to gather the morning briefing data.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L24] Assistant: I am searching the catalog for tools related to running code or shell commands.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L27] Assistant: I am running the morning briefing scripts and reading schedule and memory via the exec tool.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L30] Assistant: I am inspecting available global functions in Code Mode.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L33] Assistant: I am inspecting the `exec` global function or other execution tools.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L36] Assistant: I am checking the description of the global `exec` function.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L40] Assistant: I am running the morning briefing scripts and reading schedule.md and yesterday's memory via exec.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L49] Assistant: I am checking available files in memory/ to find yesterday's note if any.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L52] Assistant: I am listing the memory directory using exec.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L55] Assistant: I am listing files in the memory directory using ls.
+[main/sessions/main/65b7bf16-7850-459e-8e14-16f3128ea945#L59] Assistant: I am sending the morning briefing message to the Discord channel and recording the outcome.

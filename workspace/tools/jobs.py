@@ -16,6 +16,7 @@ import json
 import os
 import re
 import sys
+import time
 import urllib.parse
 import urllib.request
 import xml.etree.ElementTree as ET
@@ -29,6 +30,7 @@ KST = datetime.timezone(datetime.timedelta(hours=9))
 WORKSPACE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SEEN_PATH = os.path.join(WORKSPACE, "memory", "jobs_seen.json")
 JOB_ALERT = "00b22994-2ce4-4dc1-b732-97f5c7f6ad34"  # 이 스크립트를 돌리는 자동 작업
+ERROR_LOG = os.path.expanduser("~/.openclaw/logs/jobs_errors.log")  # 백업(공개 저장소)에는 안 들어가는 곳
 MENTION = "<@1160584449222774914>"
 UA = {"User-Agent": "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)"}
 MAX_CHARS = 1900  # 디스코드 메시지 한도(2000자) 안으로
@@ -50,10 +52,26 @@ NEWS_MUST_FIN = re.compile(r"은행|금융|증권|보험|신협|새마을금고|
 NEWS_EXCLUDE = re.compile(r"합격|후기|승진|특진|박람회|으뜸기업|개교|졸업생|배출")
 
 
-def fetch(url):
+def fetch(url, tries=3):
     req = urllib.request.Request(url, headers=UA)
-    with urllib.request.urlopen(req, timeout=20) as r:
-        return r.read().decode("utf-8", errors="replace")
+    for i in range(tries):
+        try:
+            with urllib.request.urlopen(req, timeout=15) as r:
+                return r.read().decode("utf-8", errors="replace")
+        except Exception:
+            if i == tries - 1:
+                raise
+            time.sleep(3 * (i + 1))
+
+
+def log_errors(errors):
+    """왜 실패했는지 남긴다 (2026-12-30에 4번 실패했는데 이유가 안 남아 있었다)."""
+    try:
+        with open(ERROR_LOG, "a") as f:
+            for e in errors:
+                f.write(f"{datetime.datetime.now(KST):%Y-%m-%d %H:%M:%S} {e}\n")
+    except OSError:
+        pass
 
 
 def clean(s):
@@ -121,7 +139,7 @@ def add_fields(alio):
     """보여 줄 공고에만 직무를 붙인다. 조회에 실패해도 공고 알림은 그대로 나간다."""
     def one(j):
         try:
-            j["field"] = job_field(fetch(j["url"]))
+            j["field"] = job_field(fetch(j["url"], tries=1))
         except Exception:
             j["field"] = ""
     with ThreadPoolExecutor(4) as ex:
@@ -186,21 +204,27 @@ def kind_rank(kind):
     return 3
 
 
-def render(alio, news, header):
-    add_fields(alio)
+def render(alio, news, header, ongoing=()):
+    """ongoing: 새 공고 뒤에 이어서 보여 줄, 전부터 진행 중인 공고 (매일 보내 달라는 영재 요청, 2026-12-30)."""
+    add_fields(list(alio) + list(ongoing))
     lines = [header]
-    if alio:
-        alio = sorted(alio, key=lambda j: (not j["finance"], kind_rank(j["kind"])))
-        lines.append("\n**🏢 공기업 (잡알리오 · 고졸 지원 가능)**")
-        for j in alio:
+
+    def add_jobs(title, jobs):
+        if not jobs:
+            return
+        lines.append(title)
+        for j in sorted(jobs, key=lambda j: (not j["finance"], kind_rank(j["kind"]))):
             star = "💰 " if j["finance"] else ""
             lines.append(f"• {star}**{j['org']}** — {j['title']}\n"
                          f"  직무: {j.get('field') or '공고문에서 확인'}\n"
                          f"  {j['kind']} · {j['place']} · 마감 {j['due']}\n  <{j['url']}>")
+
+    add_jobs("\n**🏢 공기업 (잡알리오 · 고졸 지원 가능)**", alio)
     if news:
         lines.append("\n**🏦 금융권 소식 (뉴스)**")
         for n in news:
             lines.append(f"• {n['title']} ({n['date']})\n  <{n['url']}>")
+    add_jobs(f"\n**📋 전부터 진행 중인 공고 ({len(ongoing)}건)**", ongoing)
     lines.append("\n_💰 = 금융 공기업 · 직무별 지원 자격(고졸 가능한지)은 공고문에서 꼭 확인!_")
 
     out, used = [], 0
@@ -216,15 +240,17 @@ def render(alio, news, header):
 
 def main():
     mode = sys.argv[1] if len(sys.argv) > 1 else "--new"
-    errors = []
+    errors, alio_ok = [], True
     try:
         alio = alio_jobs()
     except Exception as e:  # 한 쪽이 실패해도 다른 쪽은 알려줌
-        alio, errors = [], errors + [f"잡알리오 조회 실패: {e}"]
+        alio, alio_ok, errors = [], False, errors + [f"잡알리오 조회 실패: {type(e).__name__} {e}"]
     try:
         news = news_jobs()
     except Exception as e:
-        news, errors = [], errors + [f"뉴스 조회 실패: {e}"]
+        news, errors = [], errors + [f"뉴스 조회 실패: {type(e).__name__} {e}"]
+    if errors:
+        log_errors(errors)
 
     if mode == "--all":
         print(render(alio, news, f"📋 지금 진행 중인 고졸 채용 공고 ({len(alio)}건)"))
@@ -235,31 +261,34 @@ def main():
     seen = load_seen()
     if mode != "--dry":
         seen = delivery.restore_undelivered(seen, SEEN_PATH, JOB_ALERT)
-    if not errors and mode != "--dry":
-        delivery.clear_failed(JOB_ALERT)
+    if mode != "--dry":
+        # 잡알리오가 안 되면 실패 표시 → delivery-guard가 다시 실행한다. 뉴스만 안 되면 공고는 그대로 알린다.
+        (delivery.clear_failed if alio_ok else delivery.mark_failed)(JOB_ALERT)
     new_alio = [j for j in alio if j["id"] not in seen]
     new_news = [n for n in news if n["id"] not in seen]
     if not new_alio and not new_news:
-        if errors:
+        if not alio_ok:
             print("NO_REPLY")
             # 인터넷이 끊겼을 때 오류 문구만 보내지 않는다. 실패로 끝내면 delivery-guard가
             # 15분 뒤 다시 실행한다 (11/13·11/17에 오류 문구만 간 일 때문에, 2026-11-19).
             # exit 1 하면 OpenClaw가 오류 원문을 디스코드에 올린다 (12/15 18:00). 실패 표시만 남기고 조용히 끝낸다.
-            if mode != "--dry":
-                delivery.mark_failed(JOB_ALERT)
             return
         if mode != "--dry" and alerted_today():
             print("NO_REPLY")
             return
-        # 새 공고가 없는 날에도 알려준다 (영재 요청, 2026-11-19)
+        # 새 공고가 없는 날에도 새로 없음을 알리고, 진행 중인 공고 목록을 함께 보낸다 (영재 요청, 2026-12-30)
         today = datetime.datetime.now(KST).strftime("%m월 %d일")
-        print(f"{MENTION} 🎩 {today}에는 새로 올라온 고졸 채용 공고가 없어요. "
-              f"(지금 진행 중인 공고 {len(alio)}건, 보고 싶으면 '채용 공고 보여줘'라고 말해 줘)")
+        header = f"{MENTION} 🎩 {today}에는 새로 올라온 고졸 채용 공고가 없어요."
+        # 이미 보낸 뉴스는 다시 넣지 않는다
+        print(render([], [], header, alio) if alio else header + " 지금 진행 중인 공고도 없어요.")
+        if mode != "--dry":
+            save_seen(seen | {j["id"] for j in alio} | {n["id"] for n in news})
         return
 
     today = datetime.datetime.now(KST).strftime("%m월 %d일")
     print(render(new_alio, new_news,
-                 f"{MENTION} 🎩 {today} 새로 올라온 고졸 채용 공고가 있어요! (공기업 {len(new_alio)} · 금융 소식 {len(new_news)})"))
+                 f"{MENTION} 🎩 {today} 새로 올라온 고졸 채용 공고가 있어요! (공기업 {len(new_alio)} · 금융 소식 {len(new_news)})",
+                 [j for j in alio if j["id"] in seen]))
     for e in errors:
         pass  # 한쪽만 실패하면 공고는 보내고 오류 문구는 안 보낸다 (stderr도 디스코드에 갈 수 있어 안 씀)
     if mode != "--dry":
